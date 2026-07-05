@@ -107,13 +107,13 @@ export const OperationsView: React.FC<OperationsViewProps> = ({
   const capacityInvestmentCost = decisions.capacityInvestment * config.costPerCapacityUnit * cumulativeInflation * activeEvent.costModifier;
 
   return (
-    <div className="space-y-6 font-mono text-xs">
-      {/* BOTTLENECK ANALYSIS ALERTS (Module 6) */}
+    <div className="space-y-8 font-mono text-xs">
+      {/* BOTTLENECK ANALYSIS ALERTS */}
       {(isCappedByPlant || isCappedByLabor) && (
-        <div className="bg-rose-950/20 border border-rose-900/50 p-4 rounded-sm text-rose-400 space-y-2 flex items-start gap-3">
-          <AlertOctagon size={18} className="mt-0.5 flex-shrink-0" />
-          <div className="space-y-1 font-sans">
-            <h4 className="font-bold text-sm uppercase font-mono">Operations Warning: Production Bottleneck Detected!</h4>
+        <div className="bg-rose-950/20 border border-rose-900/40 p-5 rounded-2xl text-rose-400 space-y-3 flex items-start gap-4 shadow-xl">
+          <AlertOctagon size={20} className="mt-0.5 flex-shrink-0 text-rose-400" />
+          <div className="space-y-1.5 font-sans">
+            <h4 className="font-bold text-sm uppercase font-mono tracking-wide">Operations Warning: Production Bottleneck Detected!</h4>
             <p className="text-[11px] leading-relaxed text-slate-300">
               Your requested production volume of <span className="text-rose-400 font-bold font-mono">{attemptedProductionTotal.toLocaleString()} units</span> exceeds your operational limits. Your actual factory output will be capped at <span className="text-emerald-400 font-bold font-mono">{finalActualProduction.toLocaleString()} units</span>.
             </p>
@@ -126,15 +126,15 @@ export const OperationsView: React.FC<OperationsViewProps> = ({
       )}
 
       {/* 1. FACTORY VOLUME CONTROL CARDS */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-[#151921] border border-[#2D3748] p-5 rounded-sm space-y-5">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-400 flex items-center gap-1.5">
-            <Wrench size={14} /> Shared Factory Floor Allocation
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div className="bg-[#121622]/90 border border-slate-800/60 p-6 rounded-2xl shadow-xl space-y-6">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-400 flex items-center gap-2">
+            <Wrench size={14} className="text-cyan-400" /> Shared Factory Floor Allocation
           </h3>
 
-          <div className="space-y-4">
+          <div className="space-y-5">
             {/* Low volume slider */}
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <div className="flex justify-between text-[10px] uppercase">
                 <span className="text-slate-400">CoreX (Low-End) Production:</span>
                 <span className="text-cyan-400 font-bold">{decisions.lowEnd.productionVolume.toLocaleString()} <span className="text-slate-500 font-normal">units</span></span>
@@ -146,12 +146,12 @@ export const OperationsView: React.FC<OperationsViewProps> = ({
                 step="50"
                 value={decisions.lowEnd.productionVolume}
                 onChange={(e) => updateLowVolume(parseInt(e.target.value))}
-                className="w-full accent-cyan-500"
+                className="w-full accent-cyan-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg appearance-none"
               />
             </div>
 
             {/* High volume slider */}
-            <div className="space-y-1.5">
+            <div className="space-y-2">
               <div className="flex justify-between text-[10px] uppercase">
                 <span className="text-slate-400">PrimeX (High-End) Production:</span>
                 <span className="text-indigo-400 font-bold">{decisions.highEnd.productionVolume.toLocaleString()} <span className="text-slate-500 font-normal">units</span></span>
@@ -163,12 +163,12 @@ export const OperationsView: React.FC<OperationsViewProps> = ({
                 step="50"
                 value={decisions.highEnd.productionVolume}
                 onChange={(e) => updateHighVolume(parseInt(e.target.value))}
-                className="w-full accent-indigo-500"
+                className="w-full accent-indigo-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg appearance-none"
               />
             </div>
 
             {/* Region A Capacity Expansion Investment */}
-            <div className="space-y-1.5 pt-4 border-t border-[#2D3748]/30">
+            <div className="space-y-2 pt-4 border-t border-slate-800/40">
               <div className="flex justify-between text-[10px] uppercase">
                 <span className="text-slate-400">Region A (Domestic) Capacity Purchase:</span>
                 <span className="text-emerald-400 font-bold">+{decisions.capacityInvestmentRegionA ?? 0} <span className="text-slate-500 font-normal">capacity units</span></span>
@@ -180,12 +180,12 @@ export const OperationsView: React.FC<OperationsViewProps> = ({
                 step="50"
                 value={decisions.capacityInvestmentRegionA ?? 0}
                 onChange={(e) => updateCapacityA(parseInt(e.target.value))}
-                className="w-full accent-emerald-500"
+                className="w-full accent-emerald-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg appearance-none"
               />
             </div>
 
             {/* Region B Capacity Expansion Investment */}
-            <div className="space-y-1.5 pt-2 border-t border-[#2D3748]/10">
+            <div className="space-y-2 pt-2">
               <div className="flex justify-between text-[10px] uppercase">
                 <span className="text-slate-400">Region B (International) Capacity Purchase:</span>
                 <span className="text-indigo-400 font-bold">+{decisions.capacityInvestmentRegionB ?? 0} <span className="text-slate-500 font-normal">capacity units</span></span>
@@ -197,24 +197,24 @@ export const OperationsView: React.FC<OperationsViewProps> = ({
                 step="50"
                 value={decisions.capacityInvestmentRegionB ?? 0}
                 onChange={(e) => updateCapacityB(parseInt(e.target.value))}
-                className="w-full accent-indigo-500"
+                className="w-full accent-indigo-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg appearance-none"
               />
-              <div className="flex justify-between text-[9px] text-[#718096] uppercase pt-1 border-t border-[#2D3748]/10 mt-2">
+              <div className="flex justify-between text-[9px] text-[#718096] uppercase pt-2 border-t border-slate-800/20 mt-3">
                 <span>Unit Cost: ${Math.round(config.costPerCapacityUnit * cumulativeInflation * activeEvent.costModifier)} / unit</span>
-                <span>Total Capital Outflow: ${capacityInvestmentCost.toLocaleString()}</span>
+                <span>Capital Outflow: ${capacityInvestmentCost.toLocaleString()}</span>
               </div>
             </div>
           </div>
 
-          <div className="border-t border-[#2D3748] pt-4 space-y-2 text-[10px] uppercase">
+          <div className="border-t border-slate-800/40 pt-4 space-y-3 text-[10px] uppercase">
             <span className="text-[#718096] font-bold block mb-1">Plant Utilization Analysis:</span>
             <div className="grid grid-cols-2 gap-4 text-center">
-              <div className="bg-[#0B0E14] p-3 rounded-sm border border-[#2D3748]/30">
-                <span className="text-slate-400 text-[8px] block uppercase mb-1">Active Plant Capacity</span>
+              <div className="bg-slate-950/40 p-3 rounded-xl border border-slate-800/40 shadow-inner">
+                <span className="text-slate-400 text-[8px] block uppercase mb-1 font-bold">Active Plant Capacity</span>
                 <div className="text-xs font-bold text-[#E2E8F0]">{plantCapacity.toLocaleString()} units</div>
               </div>
-              <div className="bg-[#0B0E14] p-3 rounded-sm border border-[#2D3748]/30">
-                <span className="text-slate-400 text-[8px] block uppercase mb-1">Capacity Utilization</span>
+              <div className="bg-slate-950/40 p-3 rounded-xl border border-slate-800/40 shadow-inner">
+                <span className="text-slate-400 text-[8px] block uppercase mb-1 font-bold">Capacity Utilization</span>
                 <div className={`text-xs font-bold ${attemptedProductionTotal > plantCapacity ? "text-rose-400" : "text-emerald-400"}`}>
                   {((attemptedProductionTotal / (plantCapacity > 0 ? plantCapacity : 1)) * 100).toFixed(0)}%
                 </div>
@@ -223,17 +223,17 @@ export const OperationsView: React.FC<OperationsViewProps> = ({
           </div>
         </div>
 
-        {/* 2. LEAN TQM INITIATIVE CARD (Module 8) */}
-        <div className="bg-[#151921] border border-[#2D3748] border-l-2 border-indigo-500 p-5 rounded-sm space-y-5 flex flex-col justify-between">
+        {/* 2. LEAN TQM INITIATIVE CARD */}
+        <div className="bg-[#121622]/90 border border-slate-800/60 border-l-4 border-indigo-500 p-6 rounded-2xl shadow-xl space-y-6 flex flex-col justify-between">
           <div>
-            <div className="flex justify-between items-center border-b border-[#2D3748] pb-3 mb-4">
+            <div className="flex justify-between items-center border-b border-slate-800/40 pb-4 mb-4">
               <div>
-                <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-400 flex items-center gap-1.5">
-                  <Settings size={14} /> Lean TQM & Six Sigma Quality Systems
+                <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-400 flex items-center gap-2">
+                  <Settings size={14} className="text-cyan-400" /> Lean TQM & Six Sigma Quality Systems
                 </h3>
-                <p className="text-[10px] text-slate-400 font-sans">Permanent manufacturing process improvements</p>
+                <p className="text-[10px] text-slate-400 font-sans mt-0.5">Permanent manufacturing process improvements</p>
               </div>
-              <span className="bg-indigo-950 text-indigo-400 border border-indigo-900 text-[9px] uppercase font-bold px-2 py-0.5 rounded-sm font-mono">
+              <span className="bg-indigo-950/45 text-indigo-400 border border-indigo-900/50 text-[10px] uppercase font-bold px-3 py-1 rounded-lg">
                 Savings: {(company.tqmSavings * 100).toFixed(1)}%
               </span>
             </div>
@@ -243,7 +243,7 @@ export const OperationsView: React.FC<OperationsViewProps> = ({
             </p>
 
             <div className="space-y-4">
-              <div className="space-y-1.5">
+              <div className="space-y-2 bg-slate-950/40 p-4 rounded-xl border border-slate-800/40 shadow-inner">
                 <div className="flex justify-between text-[10px] uppercase">
                   <span className="text-slate-400">TQM Initiative Funding:</span>
                   <span className="text-cyan-400 font-bold">${decisions.tqmSpend.toLocaleString()}</span>
@@ -255,7 +255,7 @@ export const OperationsView: React.FC<OperationsViewProps> = ({
                   step="1000"
                   value={decisions.tqmSpend}
                   onChange={(e) => updateCorporate("tqmSpend", parseInt(e.target.value))}
-                  className="w-full accent-cyan-400"
+                  className="w-full accent-cyan-400 cursor-pointer h-1.5 bg-slate-800 rounded-lg appearance-none"
                 />
                 <span className="text-[8px] text-[#718096] block font-sans">Max permanent variable cost savings cap: 40%</span>
               </div>
@@ -263,12 +263,12 @@ export const OperationsView: React.FC<OperationsViewProps> = ({
           </div>
 
           {/* Savings visual comparison */}
-          <div className="border-t border-[#2D3748] pt-4 space-y-2.5">
+          <div className="border-t border-slate-800/40 pt-4 space-y-3">
             <div className="text-[9px] uppercase font-bold text-[#718096] tracking-wider mb-2">TQM Variable Cost Savings feedback</div>
             
             <div className="space-y-2">
               {/* Low end variable cost line */}
-              <div className="flex justify-between items-center bg-[#0B0E14] p-2.5 rounded-sm border border-[#2D3748]/30">
+              <div className="flex justify-between items-center bg-slate-950/20 p-3.5 rounded-xl border border-slate-800/30 shadow-inner">
                 <span className="text-[10px] text-slate-400">CoreX Var Cost:</span>
                 <div className="flex items-center gap-2 text-[10px]">
                   <span className="text-slate-500 line-through">${baseVarLow.toFixed(1)}</span>
@@ -278,7 +278,7 @@ export const OperationsView: React.FC<OperationsViewProps> = ({
               </div>
 
               {/* High end variable cost line */}
-              <div className="flex justify-between items-center bg-[#0B0E14] p-2.5 rounded-sm border border-[#2D3748]/30">
+              <div className="flex justify-between items-center bg-slate-950/20 p-3.5 rounded-xl border border-slate-800/30 shadow-inner">
                 <span className="text-[10px] text-slate-400">PrimeX Var Cost:</span>
                 <div className="flex items-center gap-2 text-[10px]">
                   <span className="text-slate-500 line-through">${baseVarHigh.toFixed(1)}</span>

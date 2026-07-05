@@ -491,28 +491,32 @@ export default function App() {
   const currentCompanies = engine?.companies ?? [];
 
   return (
-    <div className="min-h-screen bg-[#0B0E14] text-[#E2E8F0] font-sans antialiased selection:bg-cyan-500/20 selection:text-cyan-300">
+    <div className="min-h-screen bg-[#07090E] text-[#E2E8F0] font-sans antialiased selection:bg-cyan-500/20 selection:text-cyan-300 pb-12">
       
       {/* Toast Overlay */}
       {toastMessage && (
-        <div className="fixed top-5 right-5 z-50 bg-[#151921] text-[#E2E8F0] font-mono py-3 px-5 rounded-sm shadow-2xl border border-[#2D3748] flex items-center gap-3 animate-bounce">
-          <CheckCircle2 size={16} className="text-cyan-400" />
-          <span>{toastMessage}</span>
+        <div className="fixed top-6 right-6 z-50 bg-slate-900/90 text-[#E2E8F0] font-mono py-4 px-6 rounded-2xl shadow-2xl border border-slate-800 flex items-center gap-3 animate-bounce">
+          <CheckCircle2 size={18} className="text-cyan-400" />
+          <span className="text-sm font-medium">{toastMessage}</span>
         </div>
       )}
 
-      {/* TOP HEADER STATUS BAR */}
-      <header className="border-b border-[#2D3748] bg-[#151921] px-6 py-4 sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      {/* TOP HEADER STATUS BAR - Rounded & Spaced */}
+      <header className="border-b border-slate-800/80 bg-[#0B0E14]/85 backdrop-blur-md px-8 py-5 sticky top-0 z-40 shadow-lg shadow-black/10">
+        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-center gap-5">
           <div className="flex items-center gap-6">
             <div className="flex flex-col">
-              <span className="text-[10px] uppercase tracking-widest text-[#718096] font-bold font-mono">SIMULATION EXECUTIVE SUITE</span>
-              <span className="text-xl font-mono text-cyan-400 font-extrabold tracking-tight">QUARTERLY TYCOON <span className="text-xs text-[#718096] font-sans font-normal ml-1">v2.5 Advanced Portfolio Engine</span></span>
+              <span className="text-[9px] uppercase tracking-widest text-[#718096] font-bold font-mono">SIMULATION EXECUTIVE SUITE</span>
+              <span className="text-xl font-mono text-cyan-400 font-extrabold tracking-widest">
+                QUARTERLY TYCOON <span className="text-xs text-[#718096] font-sans font-normal ml-1.5 bg-slate-800/40 px-2.5 py-1 rounded-full border border-slate-800/50">v2.5 Advanced Portfolio Engine</span>
+              </span>
             </div>
-            <div className="h-8 w-[1px] bg-[#2D3748] hidden md:block"></div>
-            <div className="flex flex-col hidden md:flex font-mono">
-              <span className="text-[10px] uppercase tracking-widest text-[#718096] font-bold">Fiscial Quarter</span>
-              <span className="text-sm font-bold text-[#E2E8F0]">Q{round} <span className="text-[10px] text-slate-500 font-normal">Year {Math.floor((round - 1) / 4) + 1}</span></span>
+            <div className="h-8 w-[1px] bg-slate-800 hidden lg:block"></div>
+            <div className="flex flex-col hidden lg:flex font-mono">
+              <span className="text-[9px] uppercase tracking-widest text-[#718096] font-bold">Fiscial Quarter</span>
+              <span className="text-sm font-bold text-[#E2E8F0]">
+                Q{round} <span className="text-[10px] text-cyan-500/80 bg-cyan-950/20 px-2 py-0.5 rounded border border-cyan-900/30 font-semibold ml-1.5">Year {Math.floor((round - 1) / 4) + 1}</span>
+              </span>
             </div>
           </div>
 
@@ -521,9 +525,9 @@ export default function App() {
             <button 
               id="help-btn"
               onClick={() => setShowHelpModal(true)}
-              className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider bg-[#151921] border border-[#2D3748] hover:border-cyan-500/50 hover:bg-[#1C2330] transition px-4 py-2 rounded-sm text-[#E2E8F0] font-mono"
+              className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest bg-slate-900/40 border border-slate-800 hover:border-cyan-500/50 hover:bg-[#1C2330] transition-all px-4 py-2.5 rounded-xl text-[#E2E8F0] font-mono shadow-md"
             >
-              <HelpCircle size={13} className="text-cyan-400" />
+              <HelpCircle size={14} className="text-cyan-400" />
               How It Works
             </button>
             <button 
@@ -532,70 +536,70 @@ export default function App() {
                 setJsonOutput(executeTestSimulationRun());
                 setShowJSONModal(true);
               }}
-              className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider bg-[#151921] border border-[#2D3748] hover:border-cyan-500/50 hover:bg-[#1C2330] transition px-4 py-2 rounded-sm text-[#E2E8F0] font-mono"
+              className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest bg-slate-900/40 border border-slate-800 hover:border-cyan-500/50 hover:bg-[#1C2330] transition-all px-4 py-2.5 rounded-xl text-[#E2E8F0] font-mono shadow-md"
             >
-              <Code size={13} className="text-cyan-400" />
+              <Code size={14} className="text-cyan-400" />
               Engine Test JSON
             </button>
             <button 
               id="config-btn"
               onClick={() => setShowConfigModal(true)}
-              className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider bg-[#151921] border border-[#2D3748] hover:border-cyan-500/50 hover:bg-[#1C2330] transition px-4 py-2 rounded-sm text-[#E2E8F0] font-mono"
+              className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest bg-slate-900/40 border border-slate-800 hover:border-indigo-500/50 hover:bg-[#1C2330] transition-all px-4 py-2.5 rounded-xl text-[#E2E8F0] font-mono shadow-md"
             >
-              <Settings size={13} className="text-[#818cf8]" />
+              <Settings size={14} className="text-[#818cf8]" />
               Simulation Weights
             </button>
             <button 
               id="reset-btn"
               onClick={() => handleRestart()}
-              className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider bg-[#151921] border border-rose-900/50 hover:bg-rose-950/20 hover:border-rose-500 text-rose-400 transition px-4 py-2 rounded-sm font-mono"
+              className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest bg-slate-900/40 border border-rose-950/60 hover:bg-rose-950/20 hover:border-rose-500 text-rose-400 transition-all px-4 py-2.5 rounded-xl font-mono shadow-md"
             >
-              <RefreshCw size={13} />
+              <RefreshCw size={14} />
               Reset Sim
             </button>
           </div>
         </div>
       </header>
 
-      {/* CORE LAYOUT WITH CORPORATE DEPT DRAWER SIDEBAR */}
-      <div className="max-w-7xl mx-auto px-4 md:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+      {/* CORE LAYOUT WITH CORPORATE DEPT DRAWER SIDEBAR - Spaced & Curved */}
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
         
         {/* SIDE BAR OPERATIONS PANEL */}
-        <aside className="lg:col-span-3 space-y-4 font-mono">
+        <aside className="lg:col-span-3 space-y-6 font-mono">
           {/* ADVANCE PERIOD TURN BOARD */}
-          <div className="bg-[#151921] border border-[#2D3748] p-4 rounded-sm space-y-4">
-            <span className="text-[9px] uppercase tracking-wider text-slate-400 font-bold block">FISCAL OPERATIONS</span>
-            <p className="text-[10px] text-[#718096] leading-relaxed font-sans">
+          <div className="bg-slate-900/30 border border-slate-800/60 p-5 rounded-2xl space-y-4 shadow-xl">
+            <span className="text-[9px] uppercase tracking-widest text-slate-400 font-bold block border-b border-slate-800/50 pb-2">FISCAL OPERATIONS</span>
+            <p className="text-[11px] text-[#718096] leading-relaxed font-sans">
               Advance the quarter to process pricing, workforce dynamics, Lean reductions, and interest cycles.
             </p>
             <button
               id="advance-btn"
               onClick={handleProcessTurn}
-              className="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-2.5 px-4 rounded-sm flex items-center justify-center gap-2 text-xs uppercase tracking-wider transition duration-200 hover:shadow-lg hover:shadow-cyan-900/30"
+              className="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2.5 text-xs uppercase tracking-wider transition-all duration-300 hover:shadow-lg hover:shadow-cyan-900/30"
             >
-              <Play size={13} fill="currentColor" />
-              Commit Quarter Decisions
+              <Play size={14} fill="currentColor" />
+              Commit Decisions
             </button>
           </div>
 
           {/* BRAND AND CASH METRIC HUD */}
-          <div className="bg-[#151921] border border-[#2D3748] p-4 rounded-sm space-y-3">
-            <span className="text-[9px] uppercase tracking-wider text-slate-400 font-bold block">Apex Corp Live HUD</span>
+          <div className="bg-slate-900/30 border border-slate-800/60 p-5 rounded-2xl space-y-4 shadow-xl">
+            <span className="text-[9px] uppercase tracking-widest text-slate-400 font-bold block border-b border-slate-800/50 pb-2">Apex Corp Live HUD</span>
             
-            <div className="space-y-2 text-[10px] uppercase font-mono">
-              <div className="flex justify-between items-center bg-[#0B0E14] p-2 rounded-sm border border-[#2D3748]/20">
+            <div className="space-y-2.5 text-[10px] uppercase font-mono">
+              <div className="flex justify-between items-center bg-slate-950/60 p-3 rounded-xl border border-slate-800/40 shadow-inner">
                 <span className="text-slate-400 text-[8px]">Cash Pool:</span>
                 <span className={`font-bold text-xs ${latestApex.cash >= 0 ? "text-emerald-400" : "text-rose-500"}`}>
                   ${Math.round(latestApex.cash).toLocaleString()}
                 </span>
               </div>
-              <div className="flex justify-between items-center bg-[#0B0E14] p-2 rounded-sm border border-[#2D3748]/20">
+              <div className="flex justify-between items-center bg-slate-950/60 p-3 rounded-xl border border-slate-800/40 shadow-inner">
                 <span className="text-slate-400 text-[8px]">Share Value:</span>
                 <span className="font-bold text-xs text-cyan-400">
                   ${latestApex.stockPrice.toFixed(2)}
                 </span>
               </div>
-              <div className="flex justify-between items-center bg-[#0B0E14] p-2 rounded-sm border border-[#2D3748]/20">
+              <div className="flex justify-between items-center bg-slate-950/60 p-3 rounded-xl border border-slate-800/40 shadow-inner">
                 <span className="text-slate-400 text-[8px]">Brand Authority:</span>
                 <span className="font-bold text-xs text-indigo-400">
                   {latestApex.brandAwareness.toFixed(1)}%
@@ -605,28 +609,28 @@ export default function App() {
           </div>
 
           {/* ENGINE DISCLOSURE STATUS INFO CARD */}
-          <div className="bg-[#151921] border border-[#2D3748] p-4 rounded-sm space-y-2 text-[10px] leading-relaxed">
-            <span className="text-[9px] uppercase tracking-wider text-slate-400 font-bold block">Engine Status Overview</span>
-            <div className="font-sans text-slate-400">
-              <div className="flex justify-between border-b border-[#2D3748]/40 pb-1 mt-1 font-mono text-[9px]">
+          <div className="bg-slate-900/30 border border-slate-800/60 p-5 rounded-2xl space-y-3 text-[10px] leading-relaxed shadow-xl">
+            <span className="text-[9px] uppercase tracking-widest text-slate-400 font-bold block border-b border-slate-800/50 pb-2">Engine Status Overview</span>
+            <div className="font-sans text-slate-400 space-y-2">
+              <div className="flex justify-between border-b border-slate-800/20 pb-1.5 mt-1 font-mono text-[9px]">
                 <span>Q1 - Phase 1:</span>
-                <span className="text-emerald-400 font-bold">UNLOCKED</span>
+                <span className="text-emerald-400 font-bold bg-emerald-950/20 px-1.5 py-0.5 rounded border border-emerald-900/20">UNLOCKED</span>
               </div>
-              <div className="flex justify-between border-b border-[#2D3748]/40 pb-1 mt-1 font-mono text-[9px]">
+              <div className="flex justify-between border-b border-slate-800/20 pb-1.5 mt-1 font-mono text-[9px]">
                 <span>Q2 - Phase 2:</span>
-                <span className={round >= 2 ? "text-emerald-400 font-bold" : "text-amber-500 font-bold"}>
+                <span className={round >= 2 ? "text-emerald-400 font-bold bg-emerald-950/20 px-1.5 py-0.5 rounded border border-emerald-900/20" : "text-amber-500 font-bold bg-amber-950/15 px-1.5 py-0.5 rounded border border-amber-900/20"}>
                   {round >= 2 ? "UNLOCKED" : "LOCKED"}
                 </span>
               </div>
-              <div className="flex justify-between border-b border-[#2D3748]/40 pb-1 mt-1 font-mono text-[9px]">
+              <div className="flex justify-between border-b border-slate-800/20 pb-1.5 mt-1 font-mono text-[9px]">
                 <span>Q3 - Phase 3:</span>
-                <span className={round >= 3 ? "text-emerald-400 font-bold" : "text-amber-500 font-bold"}>
+                <span className={round >= 3 ? "text-emerald-400 font-bold bg-emerald-950/20 px-1.5 py-0.5 rounded border border-emerald-900/20" : "text-amber-500 font-bold bg-amber-950/15 px-1.5 py-0.5 rounded border border-amber-900/20"}>
                   {round >= 3 ? "UNLOCKED" : "LOCKED"}
                 </span>
               </div>
-              <div className="flex justify-between pb-1 mt-1 font-mono text-[9px]">
+              <div className="flex justify-between pb-1.5 mt-1 font-mono text-[9px]">
                 <span>Q4 - Phase 4:</span>
-                <span className={round >= 4 ? "text-emerald-400 font-bold" : "text-amber-500 font-bold"}>
+                <span className={round >= 4 ? "text-emerald-400 font-bold bg-emerald-950/20 px-1.5 py-0.5 rounded border border-emerald-900/20" : "text-amber-500 font-bold bg-amber-950/15 px-1.5 py-0.5 rounded border border-amber-900/20"}>
                   {round >= 4 ? "UNLOCKED" : "LOCKED"}
                 </span>
               </div>
@@ -635,43 +639,63 @@ export default function App() {
         </aside>
 
         {/* MAIN CONSOLE PLAY AREA WITH HORIZONTAL TAB MENU */}
-        <div className="lg:col-span-9 space-y-6">
+        <div className="lg:col-span-9 space-y-8">
           
-          {/* HORIZONTAL DEPT TAB NAVIGATION (Module 15 / User Request) */}
-          <div className="bg-[#151921] border border-[#2D3748] p-1 rounded-sm grid grid-cols-2 sm:grid-cols-5 gap-1 font-mono">
+          {/* HORIZONTAL DEPT TAB NAVIGATION - Beautiful Curved Pills with Spacing */}
+          <div className="bg-slate-950/60 border border-slate-800/60 p-2 rounded-2xl grid grid-cols-2 sm:grid-cols-5 gap-2 font-mono shadow-xl">
             <button
               onClick={() => setCurrentPage("dashboard")}
-              className={`py-2 px-3 rounded-sm font-bold text-[10px] uppercase tracking-tight transition flex flex-col sm:flex-row items-center justify-center gap-1.5 ${currentPage === "dashboard" ? "bg-cyan-500/20 text-cyan-300 border-b-2 border-cyan-400" : "text-slate-400 hover:text-slate-200 hover:bg-[#1C222F]/40"}`}
+              className={`py-3 px-4 rounded-xl font-bold text-[10px] uppercase tracking-wider transition-all duration-300 flex flex-col sm:flex-row items-center justify-center gap-2 border ${
+                currentPage === "dashboard" 
+                  ? "bg-cyan-500/10 text-cyan-300 border-cyan-500/30 shadow-md shadow-cyan-950/10" 
+                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/20 border-transparent"
+              }`}
             >
-              <Layers size={13} className="text-cyan-400" />
+              <Layers size={14} className={currentPage === "dashboard" ? "text-cyan-400" : "text-slate-500"} />
               <span>Dashboard</span>
             </button>
             <button
               onClick={() => setCurrentPage("rd")}
-              className={`py-2 px-3 rounded-sm font-bold text-[10px] uppercase tracking-tight transition flex flex-col sm:flex-row items-center justify-center gap-1.5 ${currentPage === "rd" ? "bg-cyan-500/20 text-cyan-300 border-b-2 border-cyan-400" : "text-slate-400 hover:text-slate-200 hover:bg-[#1C222F]/40"}`}
+              className={`py-3 px-4 rounded-xl font-bold text-[10px] uppercase tracking-wider transition-all duration-300 flex flex-col sm:flex-row items-center justify-center gap-2 border ${
+                currentPage === "rd" 
+                  ? "bg-cyan-500/10 text-cyan-300 border-cyan-500/30 shadow-md shadow-cyan-950/10" 
+                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/20 border-transparent"
+              }`}
             >
-              <Cpu size={13} className="text-cyan-400" />
+              <Cpu size={14} className={currentPage === "rd" ? "text-cyan-400" : "text-slate-500"} />
               <span>Segment R&D</span>
             </button>
             <button
               onClick={() => setCurrentPage("operations")}
-              className={`py-2 px-3 rounded-sm font-bold text-[10px] uppercase tracking-tight transition flex flex-col sm:flex-row items-center justify-center gap-1.5 ${currentPage === "operations" ? "bg-cyan-500/20 text-cyan-300 border-b-2 border-cyan-400" : "text-slate-400 hover:text-slate-200 hover:bg-[#1C222F]/40"}`}
+              className={`py-3 px-4 rounded-xl font-bold text-[10px] uppercase tracking-wider transition-all duration-300 flex flex-col sm:flex-row items-center justify-center gap-2 border ${
+                currentPage === "operations" 
+                  ? "bg-cyan-500/10 text-cyan-300 border-cyan-500/30 shadow-md shadow-cyan-950/10" 
+                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/20 border-transparent"
+              }`}
             >
-              <Wrench size={13} className="text-cyan-400" />
+              <Wrench size={14} className={currentPage === "operations" ? "text-cyan-400" : "text-slate-500"} />
               <span>Operations</span>
             </button>
             <button
               onClick={() => setCurrentPage("hr")}
-              className={`py-2 px-3 rounded-sm font-bold text-[10px] uppercase tracking-tight transition flex flex-col sm:flex-row items-center justify-center gap-1.5 ${currentPage === "hr" ? "bg-cyan-500/20 text-cyan-300 border-b-2 border-cyan-400" : "text-slate-400 hover:text-slate-200 hover:bg-[#1C222F]/40"}`}
+              className={`py-3 px-4 rounded-xl font-bold text-[10px] uppercase tracking-wider transition-all duration-300 flex flex-col sm:flex-row items-center justify-center gap-2 border ${
+                currentPage === "hr" 
+                  ? "bg-cyan-500/10 text-cyan-300 border-cyan-500/30 shadow-md shadow-cyan-950/10" 
+                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/20 border-transparent"
+              }`}
             >
-              <Users size={13} className="text-cyan-400" />
+              <Users size={14} className={currentPage === "hr" ? "text-cyan-400" : "text-slate-500"} />
               <span>Personnel</span>
             </button>
             <button
               onClick={() => setCurrentPage("finance")}
-              className={`py-2 px-3 rounded-sm font-bold text-[10px] uppercase tracking-tight transition flex flex-col sm:flex-row items-center justify-center gap-1.5 ${currentPage === "finance" ? "bg-cyan-500/20 text-cyan-300 border-b-2 border-cyan-400" : "text-slate-400 hover:text-slate-200 hover:bg-[#1C222F]/40"}`}
+              className={`py-3 px-4 rounded-xl font-bold text-[10px] uppercase tracking-wider transition-all duration-300 flex flex-col sm:flex-row items-center justify-center gap-2 border ${
+                currentPage === "finance" 
+                  ? "bg-cyan-500/10 text-cyan-300 border-cyan-500/30 shadow-md shadow-cyan-950/10" 
+                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/20 border-transparent"
+              }`}
             >
-              <DollarSign size={13} className="text-cyan-400" />
+              <DollarSign size={14} className={currentPage === "finance" ? "text-cyan-400" : "text-slate-500"} />
               <span>Finance</span>
             </button>
           </div>
