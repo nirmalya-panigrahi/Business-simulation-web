@@ -25,6 +25,7 @@ interface RdViewProps {
   companies: Company[];
   liveUtilityApexLow: number;
   liveUtilityApexHigh: number;
+  theme?: string;
 }
 
 export const RdView: React.FC<RdViewProps> = ({
@@ -35,7 +36,8 @@ export const RdView: React.FC<RdViewProps> = ({
   company,
   companies,
   liveUtilityApexLow,
-  liveUtilityApexHigh
+  liveUtilityApexHigh,
+  theme = "sketch"
 }) => {
   const currentExpectedQualityLow = macro.expectedQualityLow;
   const currentExpectedQualityHigh = macro.expectedQualityHigh;
@@ -158,57 +160,79 @@ export const RdView: React.FC<RdViewProps> = ({
   const priceCeilingHighB = priceCeilingHigh * 1.15 * exchangeRate;
 
   return (
-    <div className="space-y-8 font-mono text-xs">
+    <div className={`space-y-8 transition-all duration-300 ${theme === "cyber" ? "text-slate-100 font-mono" : "text-[#2e2a22]"}`}>
       {/* 1. DRIFT ZONE EXPLAINER & TARGET PLOT */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div className="lg:col-span-4 bg-[#121622]/90 border border-slate-800/60 p-6 rounded-2xl shadow-xl space-y-5 flex flex-col justify-between">
+        <div className={`lg:col-span-4 p-6 rounded-lg shadow-sm space-y-5 flex flex-col justify-between relative transition-all duration-300 ${
+          theme === "cyber" ? "bg-[#151922] border border-slate-800" : "bg-[#fcfbf9] border-2 border-stone-800"
+        }`}>
+          {theme === "sketch" && (
+            <div className="absolute top-0 right-10 w-8 h-4 bg-yellow-200/40 masking-tape -translate-y-2 rotate-2" />
+          )}
           <div className="space-y-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-cyan-400 flex items-center gap-2">
-              <Target size={14} className="text-cyan-400" /> Global Product Specs & Drift Space
+            <h3 className={`text-sm font-bold uppercase tracking-wider flex items-center gap-2 ${
+              theme === "cyber" ? "text-cyan-400" : "text-stone-800 font-marker"
+            }`}>
+              <Target size={14} className={theme === "cyber" ? "text-cyan-400" : "text-stone-700"} /> Segment Specifications & Drift Map
             </h3>
-            <p className="text-[11px] leading-relaxed text-slate-300 font-sans">
-              Customers in Low-End and High-End segments expect quality specs to drift upward each quarter due to industry learning cycles.
+            <p className={`text-xs leading-relaxed ${theme === "cyber" ? "text-slate-400" : "text-stone-600 font-sans"}`}>
+              Customer performance expectations drift upward each quarter as technology matures. Align your products within their expectation zones!
             </p>
-            <div className="space-y-2 text-[10px] font-mono border-t border-slate-800/40 pt-4">
+            <div className={`space-y-2 text-xs border-t pt-4 ${
+              theme === "cyber" ? "border-slate-800 font-mono" : "border-dashed border-stone-300 font-hand border-t-2"
+            }`}>
               <div className="flex justify-between">
-                <span className="text-slate-400">Low-End Expectation (E):</span>
-                <span className="text-emerald-400 font-bold">{(currentExpectedQualityLow).toFixed(2)} pts</span>
+                <span className={theme === "cyber" ? "text-slate-500" : "text-stone-500"}>Low-End Expectation (E):</span>
+                <span className={`font-bold ${theme === "cyber" ? "text-cyan-400" : "text-blue-800"}`}>{(currentExpectedQualityLow).toFixed(2)} pts</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">Low-End Drift Rate:</span>
-                <span className="text-amber-400">2% / quarter</span>
+                <span className={theme === "cyber" ? "text-slate-500" : "text-stone-500"}>Low-End Drift Rate:</span>
+                <span className={`font-bold ${theme === "cyber" ? "text-slate-300" : "text-stone-600"}`}>~2% / quarter</span>
               </div>
-              <div className="flex justify-between border-t border-slate-800/20 pt-2.5">
-                <span className="text-slate-400">High-End Expectation (E):</span>
-                <span className="text-indigo-400 font-bold">{(currentExpectedQualityHigh).toFixed(2)} pts</span>
+              <div className={`flex justify-between border-t pt-2.5 ${theme === "cyber" ? "border-slate-800" : "border-stone-200"}`}>
+                <span className={theme === "cyber" ? "text-slate-500" : "text-stone-500"}>High-End Expectation (E):</span>
+                <span className={`font-bold ${theme === "cyber" ? "text-cyan-400" : "text-amber-800"}`}>{(currentExpectedQualityHigh).toFixed(2)} pts</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">High-End Drift Rate:</span>
-                <span className="text-indigo-400">4% / quarter</span>
+                <span className={theme === "cyber" ? "text-slate-500" : "text-stone-500"}>High-End Drift Rate:</span>
+                <span className={`font-bold ${theme === "cyber" ? "text-slate-300" : "text-stone-600"}`}>~4% / quarter</span>
               </div>
             </div>
           </div>
           
-          <div className="bg-amber-950/20 border border-amber-900/40 p-4 rounded-xl text-[10px] font-mono text-amber-400 space-y-2 mt-4 shadow-inner">
-            <div className="font-bold uppercase tracking-wider flex items-center gap-1.5 text-amber-300">
-              <Zap size={12} className="text-amber-400" /> The Age Utility Decay:
+          <div className={`p-4 rounded text-xs space-y-2 mt-4 shadow-sm transition-all duration-300 ${
+            theme === "cyber" 
+              ? "bg-[#211215]/60 border border-red-900/60 text-red-200" 
+              : "bg-[#fffbeb] border border-amber-900/30 text-amber-950 font-hand"
+          }`}>
+            <div className={`font-bold uppercase tracking-wider flex items-center gap-1.5 text-[11px] ${
+              theme === "cyber" ? "text-red-400" : "font-marker text-amber-900"
+            }`}>
+              <Zap size={12} className={theme === "cyber" ? "text-red-400" : "text-amber-700"} /> Age Decay Warning:
             </div>
-            <p className="leading-relaxed font-sans text-slate-300 text-[10px]">
-              Products age over time. If you do not fund R&D (<span className="text-amber-400 font-bold">$0 spent</span>), your age increases, creating a devastating <span className="text-amber-400 font-bold">15% utility penalty</span> each quarter. Spending resets age to <span className="text-emerald-400 font-bold">0</span>.
+            <p className={`leading-relaxed text-xs ${theme === "cyber" ? "text-red-300/90" : "font-sans text-stone-700"}`}>
+              If R&D remains <span className={theme === "cyber" ? "text-red-400 font-bold" : "text-red-700 font-bold"}>$0</span>, your products age naturally, causing a brutal <span className={theme === "cyber" ? "text-red-400 font-bold" : "text-red-700 font-bold"}>15% utility deduction</span>. Funding any amount resets product age to <span className={theme === "cyber" ? "text-cyan-400 font-bold" : "text-blue-800 font-bold"}>0</span>.
             </p>
           </div>
         </div>
 
         {/* DRIFT CIRCLES TARGET RADAR */}
-        <div className="lg:col-span-8 bg-[#121622]/90 border border-slate-800/60 p-6 rounded-2xl shadow-xl flex flex-col justify-between">
-          <h4 className="text-xs font-bold uppercase tracking-wider text-cyan-400 mb-4 flex items-center gap-2">
-            <Target size={14} className="text-cyan-400" /> Visual Portfolio Spec Radar (Quality Specs)
+        <div className={`lg:col-span-8 p-6 rounded-lg shadow-sm flex flex-col justify-between transition-all duration-300 ${
+          theme === "cyber" ? "bg-[#151922] border border-slate-800" : "bg-[#fcfbf9] border-2 border-stone-800"
+        }`}>
+          <h4 className={`text-sm font-bold uppercase tracking-wider mb-4 flex items-center gap-2 ${
+            theme === "cyber" ? "text-cyan-400" : "text-stone-800 font-marker"
+          }`}>
+            <Target size={14} className={theme === "cyber" ? "text-cyan-400" : "text-stone-700"} /> Blueprint spec-drift grid (Target Zones)
           </h4>
 
-          <div className="relative h-[240px] w-full bg-slate-950/40 rounded-xl p-4 flex items-center justify-center border border-slate-800/40 shadow-inner">
+          <div className={`relative h-[240px] w-full rounded border-2 border-dashed p-4 flex items-center justify-center shadow-sm transition-all duration-300 ${
+            theme === "cyber" ? "bg-[#0c0f16] border-slate-800" : "bg-[#faf8f5] border-stone-300"
+          }`}>
             <svg viewBox="0 0 500 240" className="w-full h-full overflow-visible">
-              <line x1="50" y1="120" x2="450" y2="120" stroke="rgba(45,55,72,0.4)" strokeWidth="1.5" />
-              <line x1="250" y1="20" x2="250" y2="220" stroke="rgba(45,55,72,0.4)" strokeWidth="1.5" />
+              {/* Drafting grid cross lines */}
+              <line x1="50" y1="120" x2="450" y2="120" stroke={theme === "cyber" ? "rgba(255,255,255,0.05)" : "rgba(46,42,34,0.15)"} strokeWidth="1.5" />
+              <line x1="250" y1="20" x2="250" y2="220" stroke={theme === "cyber" ? "rgba(255,255,255,0.05)" : "rgba(46,42,34,0.15)"} strokeWidth="1.5" />
 
               {(() => {
                 const mapQualityToX = (q: number) => 50 + (q / 100) * 400;
@@ -219,11 +243,12 @@ export const RdView: React.FC<RdViewProps> = ({
 
                 return (
                   <>
-                    <circle cx={lowX} cy="120" r="30" fill="rgba(16, 185, 129, 0.03)" stroke="#10b981" strokeWidth="1.2" strokeDasharray="3,3" />
-                    <text x={lowX} y="80" fill="#10b981" className="text-[7.5px] font-bold font-mono" textAnchor="middle">Low-End Target</text>
+                    {/* Sketched target circles */}
+                    <circle cx={lowX} cy="120" r="30" fill={theme === "cyber" ? "rgba(6, 182, 212, 0.02)" : "rgba(37, 99, 235, 0.04)"} stroke={theme === "cyber" ? "#06b6d4" : "#2563eb"} strokeWidth="1.2" strokeDasharray="3,3" />
+                    <text x={lowX} y="80" fill={theme === "cyber" ? "#06b6d4" : "#2563eb"} className={`text-[10px] font-bold ${theme === "cyber" ? "font-mono" : "font-hand"}`} textAnchor="middle">Low-End Zone</text>
 
-                    <circle cx={highX} cy="120" r="40" fill="rgba(99, 102, 241, 0.03)" stroke="#6366f1" strokeWidth="1.2" strokeDasharray="3,3" />
-                    <text x={highX} y="70" fill="#6366f1" className="text-[7.5px] font-bold font-mono" textAnchor="middle">High-End Target</text>
+                    <circle cx={highX} cy="120" r="40" fill={theme === "cyber" ? "rgba(245, 158, 11, 0.02)" : "rgba(217, 119, 6, 0.04)"} stroke={theme === "cyber" ? "#f59e0b" : "#d97706"} strokeWidth="1.2" strokeDasharray="3,3" />
+                    <text x={highX} y="70" fill={theme === "cyber" ? "#f59e0b" : "#d97706"} className={`text-[10px] font-bold ${theme === "cyber" ? "font-mono" : "font-hand"}`} textAnchor="middle">High-End Zone</text>
 
                     {companies.map(c => {
                       const isPlayer = c.id === "comp_1";
@@ -236,20 +261,20 @@ export const RdView: React.FC<RdViewProps> = ({
                       return (
                         <g key={c.id}>
                           {/* Low End Dot */}
-                          <circle cx={xLow} cy={yLow} r={isPlayer ? "6" : "4"} fill={isPlayer ? "#10b981" : "#4b5563"} stroke="#07090E" strokeWidth="1.5" className="transition-all hover:scale-125" />
-                          <text x={xLow} y={yLow - 8} fill={isPlayer ? "#10b981" : "#718096"} className="text-[7px] font-bold font-mono" textAnchor="middle">
-                            {isPlayer ? "Apex" : c.name.split(" ")[0]} L
+                          <circle cx={xLow} cy={yLow} r={isPlayer ? "7" : "4.5"} fill={isPlayer ? (theme === "cyber" ? "#06b6d4" : "#2563eb") : "#78716c"} stroke={theme === "cyber" ? "#0c0f16" : "#2e2a22"} strokeWidth="1.5" />
+                          <text x={xLow} y={yLow - 8} fill={isPlayer ? (theme === "cyber" ? "#06b6d4" : "#2563eb") : "#78716c"} className={`text-[9px] font-bold ${theme === "cyber" ? "font-mono" : "font-marker"}`} textAnchor="middle">
+                            {isPlayer ? "CoreX" : c.name.split(" ")[0]}
                           </text>
 
                           {/* High End Dot */}
-                          <circle cx={xHigh} cy={yHigh} r={isPlayer ? "6" : "4"} fill={isPlayer ? "#6366f1" : "#4b5563"} stroke="#07090E" strokeWidth="1.5" className="transition-all hover:scale-125" />
-                          <text x={xHigh} y={yHigh - 8} fill={isPlayer ? "#6366f1" : "#718096"} className="text-[7px] font-bold font-mono" textAnchor="middle">
-                            {isPlayer ? "Apex" : c.name.split(" ")[0]} H
+                          <circle cx={xHigh} cy={yHigh} r={isPlayer ? "7" : "4.5"} fill={isPlayer ? (theme === "cyber" ? "#f59e0b" : "#d97706") : "#78716c"} stroke={theme === "cyber" ? "#0c0f16" : "#2e2a22"} strokeWidth="1.5" />
+                          <text x={xHigh} y={yHigh - 8} fill={isPlayer ? (theme === "cyber" ? "#f59e0b" : "#d97706") : "#78716c"} className={`text-[9px] font-bold ${theme === "cyber" ? "font-mono" : "font-marker"}`} textAnchor="middle">
+                            {isPlayer ? "PrimeX" : c.name.split(" ")[0]}
                           </text>
                         </g>
                       );
                     })}
-                    <text x="50" y="235" fill="#718096" className="text-[8px] font-mono">Quality (X: 0 to 100) • Age Penalty (Y: 0 to 6 Qtrs)</text>
+                    <text x="50" y="235" fill={theme === "cyber" ? "#475569" : "#78716c"} className={`text-[10px] ${theme === "cyber" ? "font-mono" : "font-hand font-bold"}`}>Quality Spec axis (0 to 100) • Age Penalty axis (0 to 6 Quarters)</text>
                   </>
                 );
               })()}
@@ -259,32 +284,40 @@ export const RdView: React.FC<RdViewProps> = ({
       </div>
 
       {/* GLOBAL MACRO INDICATOR BAR FOR EXCHANGE & TARIFFS */}
-      <div className="bg-slate-900/30 border border-slate-800/50 p-5 rounded-2xl grid grid-cols-1 md:grid-cols-3 gap-5 shadow-lg">
+      <div className={`p-5 rounded-lg grid grid-cols-1 md:grid-cols-3 gap-5 shadow-sm transition-all duration-300 ${
+        theme === "cyber" ? "bg-[#151922] border border-slate-800" : "bg-[#fcfbf9] border-2 border-stone-800"
+      }`}>
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-400">
+          <div className={`p-2.5 rounded border transition-all duration-300 ${
+            theme === "cyber" ? "bg-[#0b0e14] border-slate-800 text-cyan-400" : "bg-blue-50 border-blue-200 text-blue-800"
+          }`}>
             <Globe size={16} />
           </div>
           <div>
-            <div className="text-[8px] text-slate-400 uppercase font-bold tracking-wider">Exchange Rate Modifier</div>
-            <div className="text-xs font-bold text-white mt-0.5">1 USD = {exchangeRate.toFixed(2)} Region B Credits</div>
+            <div className={`text-[10px] uppercase font-bold ${theme === "cyber" ? "text-slate-500" : "text-stone-500 font-marker"}`}>Exchange Rate Standard</div>
+            <div className={`text-sm font-bold mt-0.5 ${theme === "cyber" ? "text-slate-200" : "text-stone-800"}`}>1 USD = {exchangeRate.toFixed(2)} Region B Credits</div>
           </div>
         </div>
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-400">
+          <div className={`p-2.5 rounded border transition-all duration-300 ${
+            theme === "cyber" ? "bg-[#0b0e14] border-slate-800 text-cyan-400" : "bg-amber-50 border-amber-200 text-amber-800"
+          }`}>
             <Ship size={16} />
           </div>
           <div>
-            <div className="text-[8px] text-slate-400 uppercase font-bold tracking-wider">Shipping Fees to Region B</div>
-            <div className="text-xs font-bold text-white mt-0.5">$10.00 / unit shipped</div>
+            <div className={`text-[10px] uppercase font-bold ${theme === "cyber" ? "text-slate-500" : "text-stone-500 font-marker"}`}>Logistics Shipping Fees</div>
+            <div className={`text-sm font-bold mt-0.5 ${theme === "cyber" ? "text-slate-200" : "text-stone-800"}`}>$10.00 / unit shipped</div>
           </div>
         </div>
         <div className="flex items-center gap-3">
-          <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400">
+          <div className={`p-2.5 rounded border transition-all duration-300 ${
+            theme === "cyber" ? "bg-[#0b0e14] border-slate-800 text-cyan-400" : "bg-stone-100 border-stone-300 text-stone-800"
+          }`}>
             <Percent size={16} />
           </div>
           <div>
-            <div className="text-[8px] text-slate-400 uppercase font-bold tracking-wider">Customs & Import Tariffs</div>
-            <div className="text-xs font-bold text-white mt-0.5">8.00% of regional price</div>
+            <div className={`text-[10px] uppercase font-bold ${theme === "cyber" ? "text-slate-500" : "text-stone-500 font-marker"}`}>Customs & Import Tariffs</div>
+            <div className={`text-sm font-bold mt-0.5 ${theme === "cyber" ? "text-slate-200" : "text-stone-800"}`}>8.00% of regional price</div>
           </div>
         </div>
       </div>
@@ -292,42 +325,57 @@ export const RdView: React.FC<RdViewProps> = ({
       {/* 2. PORTFOLIO SEGMENTS WORKBENCH */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* LOW-END PRODUCT WORKBENCH */}
-        <div className="bg-[#121622]/90 border border-slate-800/60 border-t-4 border-emerald-500 p-6 rounded-2xl shadow-xl space-y-6">
-          <div className="flex justify-between items-center border-b border-slate-800/40 pb-4">
+        <div className={`p-6 rounded-lg shadow-sm space-y-6 relative transition-all duration-300 ${
+          theme === "cyber" 
+            ? "bg-[#151922] border border-slate-800 border-t-4 border-t-emerald-500" 
+            : "bg-[#fcfbf9] border-2 border-stone-800 border-t-8 border-t-emerald-700"
+        }`}>
+          {theme === "sketch" && (
+            <div className="absolute top-0 right-10 w-8 h-4 bg-yellow-200/40 masking-tape -translate-y-2.5 rotate-1" />
+          )}
+          <div className={`flex justify-between items-center border-b pb-4 ${theme === "cyber" ? "border-slate-800" : "border-stone-200"}`}>
             <div>
-              <h4 className="text-sm font-bold text-[#E2E8F0] uppercase tracking-wider font-mono flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> CoreX (Low-End specs)
+              <h4 className={`text-md font-bold uppercase tracking-wider flex items-center gap-2 ${
+                theme === "cyber" ? "text-slate-100" : "text-stone-800 font-display"
+              }`}>
+                <span className="w-3 h-3 rounded-full bg-emerald-600 border border-stone-800 animate-pulse"></span> CoreX (Low-End Portfolio)
               </h4>
-              <p className="text-[10px] text-slate-400 font-sans mt-0.5">Higher volume, price-sensitive customer segments</p>
+              <p className={`text-[11px] mt-0.5 ${theme === "cyber" ? "text-slate-500" : "text-stone-500 font-sans"}`}>Higher volume, price-sensitive client accounts</p>
             </div>
-            <span className="bg-emerald-950/40 text-emerald-400 border border-emerald-900/50 text-[10px] uppercase font-bold px-3 py-1 rounded-lg">
-              Target E: {(currentExpectedQualityLow).toFixed(1)}
+            <span className={`text-[10px] uppercase font-bold px-3 py-1 rounded border ${
+              theme === "cyber" ? "bg-emerald-950/40 text-emerald-400 border-emerald-800" : "bg-emerald-50 text-emerald-800 border-emerald-300 font-marker border-2"
+            }`}>
+              Ideal Quality: {(currentExpectedQualityLow).toFixed(1)}
             </span>
           </div>
 
           {/* Current product specs */}
-          <div className="grid grid-cols-3 gap-4 text-center bg-slate-950/40 p-4 rounded-xl border border-slate-800/40 shadow-inner">
+          <div className={`grid grid-cols-3 gap-4 text-center p-4 rounded border shadow-inner transition-colors ${
+            theme === "cyber" ? "bg-[#0b0e14]/50 border-slate-800" : "bg-[#faf8f5] border-2 border-stone-200"
+          }`}>
             <div className="space-y-1">
-              <span className="text-[8px] text-slate-400 uppercase font-bold">Current Quality</span>
-              <div className="text-sm font-extrabold text-emerald-400">{(company.productQualityLow).toFixed(2)} pts</div>
+              <span className={`text-[10px] uppercase font-bold ${theme === "cyber" ? "text-slate-500" : "text-stone-500 font-marker"}`}>Current Quality</span>
+              <div className="text-sm font-bold text-emerald-500 font-mono">{(company.productQualityLow).toFixed(2)} pts</div>
             </div>
             <div className="space-y-1">
-              <span className="text-[8px] text-slate-400 uppercase font-bold">Product Age</span>
-              <div className="text-sm font-extrabold text-amber-500">{company.productAgeLow} Qtrs</div>
+              <span className={`text-[10px] uppercase font-bold ${theme === "cyber" ? "text-slate-500" : "text-stone-500 font-marker"}`}>Product Age</span>
+              <div className="text-sm font-bold text-amber-500 font-mono">{company.productAgeLow} Qtrs</div>
             </div>
             <div className="space-y-1">
-              <span className="text-[8px] text-slate-400 uppercase font-bold">Warehouse Stock</span>
-              <div className="text-sm font-extrabold text-slate-300">{company.inventoryLow} units</div>
+              <span className={`text-[10px] uppercase font-bold ${theme === "cyber" ? "text-slate-500" : "text-stone-500 font-marker"}`}>Warehouse Stock</span>
+              <div className="text-sm font-bold text-slate-400 font-mono">{company.inventoryLow} units</div>
             </div>
           </div>
 
           {/* Global R&D Input */}
-          <div className="space-y-3 bg-slate-950/40 p-4 rounded-xl border border-slate-800/40 shadow-inner">
-            <span className="text-slate-400 uppercase font-extrabold text-[9px] tracking-wider block">1. Global R&D Investment:</span>
+          <div className={`space-y-3 p-4 rounded border shadow-inner transition-colors ${
+            theme === "cyber" ? "bg-[#0b0e14]/50 border-slate-800" : "bg-[#faf8f5] border-2 border-stone-200"
+          }`}>
+            <span className={`uppercase font-bold text-[11px] tracking-wider block ${theme === "cyber" ? "text-slate-300" : "text-stone-700 font-marker"}`}>1. Global R&D Investment:</span>
             <div className="space-y-2">
-              <div className="flex justify-between text-[10px] uppercase">
-                <span className="text-slate-400">R&D Spec Spend:</span>
-                <span className="text-cyan-400 font-bold">${decisions.lowEnd.qualityRDSpend.toLocaleString()}</span>
+              <div className={`flex justify-between text-xs font-bold ${theme === "cyber" ? "font-mono text-slate-400" : "font-hand"}`}>
+                <span>R&D Spec Spend:</span>
+                <span className={theme === "cyber" ? "text-cyan-400" : "text-blue-800"}>${decisions.lowEnd.qualityRDSpend.toLocaleString()}</span>
               </div>
               <input 
                 type="range" 
@@ -336,27 +384,33 @@ export const RdView: React.FC<RdViewProps> = ({
                 step="500"
                 value={decisions.lowEnd.qualityRDSpend}
                 onChange={(e) => updateLowEnd("qualityRDSpend", parseInt(e.target.value))}
-                className="w-full accent-cyan-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg appearance-none"
+                className={`w-full cursor-pointer h-1.5 rounded appearance-none ${
+                  theme === "cyber" ? "bg-slate-800 accent-cyan-500" : "bg-stone-300 accent-stone-800"
+                }`}
               />
-              <span className="text-[8.5px] text-[#718096] block font-sans">Any investment &gt; $0 instantly resets product age to 0, avoiding age penalties.</span>
+              <span className={`text-[10px] block ${theme === "cyber" ? "text-slate-500" : "text-stone-500 font-sans"}`}>Spending resets product age to 0, completely avoiding age penalties.</span>
             </div>
           </div>
 
           {/* Regional Decisions Deck */}
-          <div className="space-y-4 border-t border-slate-800/40 pt-4">
-            <span className="text-slate-400 uppercase font-extrabold text-[9px] tracking-wider block">2. Regional Marketing & Sales Control:</span>
+          <div className={`space-y-4 border-t pt-4 ${theme === "cyber" ? "border-slate-800" : "border-stone-200"}`}>
+            <span className={`uppercase font-bold text-[11px] tracking-wider block ${theme === "cyber" ? "text-slate-300" : "text-stone-700 font-marker"}`}>2. Regional Marketing & Prices:</span>
             
             {/* REGION A - DOMESTIC */}
-            <div className="bg-slate-950/20 p-5 rounded-xl border border-slate-800/30 space-y-4 shadow-inner">
-              <div className="text-emerald-400 font-bold text-[10px] uppercase tracking-wider flex items-center gap-2 border-b border-slate-800/20 pb-2">
-                <span className="w-2 h-2 bg-emerald-500 rounded-full"></span> Region A (Domestic Market)
+            <div className={`p-5 rounded border space-y-4 shadow-inner transition-colors ${
+              theme === "cyber" ? "bg-[#0b0e14]/50 border-slate-800" : "bg-[#faf8f5] border-2 border-stone-200"
+            }`}>
+              <div className={`font-bold text-xs uppercase flex items-center gap-2 border-b pb-2 ${
+                theme === "cyber" ? "text-emerald-400 border-slate-800" : "text-emerald-700 border-stone-200 font-marker"
+              }`}>
+                <span className="w-2 h-2 bg-emerald-600 rounded-full border border-stone-800"></span> Region A (Domestic Market)
               </div>
               
               {/* Region A Price */}
               <div className="space-y-2">
-                <div className="flex justify-between text-[9px] uppercase">
-                  <span className="text-slate-400">Unit Price:</span>
-                  <span className="text-white font-bold">${decisions.lowEndPriceRegionA ?? decisions.lowEnd.price}</span>
+                <div className={`flex justify-between text-xs font-bold ${theme === "cyber" ? "font-mono text-slate-400" : "font-hand"}`}>
+                  <span>Unit Price:</span>
+                  <span className={theme === "cyber" ? "text-cyan-400" : "text-stone-800"}>${decisions.lowEndPriceRegionA ?? decisions.lowEnd.price}</span>
                 </div>
                 <input 
                   type="range" 
@@ -365,16 +419,18 @@ export const RdView: React.FC<RdViewProps> = ({
                   step="1"
                   value={decisions.lowEndPriceRegionA ?? decisions.lowEnd.price}
                   onChange={(e) => updateLowPriceA(parseInt(e.target.value))}
-                  className="w-full accent-emerald-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg appearance-none"
+                  className={`w-full cursor-pointer h-1.5 rounded appearance-none ${
+                    theme === "cyber" ? "bg-slate-800 accent-emerald-500" : "bg-stone-300 accent-emerald-700"
+                  }`}
                 />
-                <span className="text-[7.5px] text-rose-400 block font-sans">Price ceiling: ${Math.round(priceCeilingLowA)}</span>
+                <span className={`text-[10px] block ${theme === "cyber" ? "text-red-400" : "text-red-700 font-sans"}`}>Price ceiling: ${Math.round(priceCeilingLowA)}</span>
               </div>
 
               {/* Region A Marketing */}
               <div className="space-y-2">
-                <div className="flex justify-between text-[9px] uppercase">
-                  <span className="text-slate-400">Marketing Spend:</span>
-                  <span className="text-white font-bold">${(decisions.lowEndMarketingRegionA ?? decisions.lowEnd.marketingSpend).toLocaleString()}</span>
+                <div className={`flex justify-between text-xs font-bold ${theme === "cyber" ? "font-mono text-slate-400" : "font-hand"}`}>
+                  <span>Marketing Spend:</span>
+                  <span className={theme === "cyber" ? "text-cyan-400" : "text-stone-800"}>${(decisions.lowEndMarketingRegionA ?? decisions.lowEnd.marketingSpend).toLocaleString()}</span>
                 </div>
                 <input 
                   type="range" 
@@ -383,22 +439,28 @@ export const RdView: React.FC<RdViewProps> = ({
                   step="500"
                   value={decisions.lowEndMarketingRegionA ?? decisions.lowEnd.marketingSpend}
                   onChange={(e) => updateLowMarketingA(parseInt(e.target.value))}
-                  className="w-full accent-emerald-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg appearance-none"
+                  className={`w-full cursor-pointer h-1.5 rounded appearance-none ${
+                    theme === "cyber" ? "bg-slate-800 accent-emerald-500" : "bg-stone-300 accent-emerald-700"
+                  }`}
                 />
               </div>
             </div>
 
             {/* REGION B - INTERNATIONAL */}
-            <div className="bg-slate-950/20 p-5 rounded-xl border border-slate-800/30 space-y-4 shadow-inner">
-              <div className="text-indigo-400 font-bold text-[10px] uppercase tracking-wider flex items-center gap-2 border-b border-slate-800/20 pb-2">
-                <span className="w-2 h-2 bg-indigo-400 rounded-full"></span> Region B (Global Market)
+            <div className={`p-5 rounded border space-y-4 shadow-inner transition-colors ${
+              theme === "cyber" ? "bg-[#0b0e14]/50 border-slate-800" : "bg-[#faf8f5] border-2 border-stone-200"
+            }`}>
+              <div className={`font-bold text-xs uppercase flex items-center gap-2 border-b pb-2 ${
+                theme === "cyber" ? "text-cyan-400 border-slate-800" : "text-blue-700 border-stone-200 font-marker"
+              }`}>
+                <span className="w-2 h-2 bg-blue-600 rounded-full border border-stone-800"></span> Region B (Global Market)
               </div>
               
               {/* Region B Price */}
               <div className="space-y-2">
-                <div className="flex justify-between text-[9px] uppercase">
-                  <span className="text-slate-400">Unit Price:</span>
-                  <span className="text-white font-bold">${decisions.lowEndPriceRegionB ?? 115}</span>
+                <div className={`flex justify-between text-xs font-bold ${theme === "cyber" ? "font-mono text-slate-400" : "font-hand"}`}>
+                  <span>Unit Price:</span>
+                  <span className={theme === "cyber" ? "text-cyan-400" : "text-stone-800"}>${decisions.lowEndPriceRegionB ?? 115}</span>
                 </div>
                 <input 
                   type="range" 
@@ -407,16 +469,18 @@ export const RdView: React.FC<RdViewProps> = ({
                   step="1"
                   value={decisions.lowEndPriceRegionB ?? 115}
                   onChange={(e) => updateLowPriceB(parseInt(e.target.value))}
-                  className="w-full accent-indigo-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg appearance-none"
+                  className={`w-full cursor-pointer h-1.5 rounded appearance-none ${
+                    theme === "cyber" ? "bg-slate-800 accent-cyan-500" : "bg-stone-300 accent-blue-700"
+                  }`}
                 />
-                <span className="text-[7.5px] text-rose-400 block font-sans">Price ceiling (adjusted): ${Math.round(priceCeilingLowB)}</span>
+                <span className={`text-[10px] block ${theme === "cyber" ? "text-red-400" : "text-red-700 font-sans"}`}>Price ceiling (adjusted): ${Math.round(priceCeilingLowB)}</span>
               </div>
 
               {/* Region B Marketing */}
               <div className="space-y-2">
-                <div className="flex justify-between text-[9px] uppercase">
-                  <span className="text-slate-400">Marketing Spend:</span>
-                  <span className="text-white font-bold">${(decisions.lowEndMarketingRegionB ?? 3000).toLocaleString()}</span>
+                <div className={`flex justify-between text-xs font-bold ${theme === "cyber" ? "font-mono text-slate-400" : "font-hand"}`}>
+                  <span>Marketing Spend:</span>
+                  <span className={theme === "cyber" ? "text-cyan-400" : "text-stone-800"}>${(decisions.lowEndMarketingRegionB ?? 3000).toLocaleString()}</span>
                 </div>
                 <input 
                   type="range" 
@@ -425,15 +489,17 @@ export const RdView: React.FC<RdViewProps> = ({
                   step="500"
                   value={decisions.lowEndMarketingRegionB ?? 3000}
                   onChange={(e) => updateLowMarketingB(parseInt(e.target.value))}
-                  className="w-full accent-indigo-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg appearance-none"
+                  className={`w-full cursor-pointer h-1.5 rounded appearance-none ${
+                    theme === "cyber" ? "bg-slate-800 accent-cyan-500" : "bg-stone-300 accent-blue-700"
+                  }`}
                 />
               </div>
 
               {/* Region B Shipping Allocation */}
-              <div className="space-y-2 border-t border-slate-800/20 pt-3">
-                <div className="flex justify-between text-[9px] uppercase">
-                  <span className="text-slate-400">Shipping Allocation to B:</span>
-                  <span className="text-amber-400 font-bold">{decisions.lowEndRegionBAllocation ?? 30}%</span>
+              <div className={`space-y-2 border-t pt-3 ${theme === "cyber" ? "border-slate-800" : "border-stone-200"}`}>
+                <div className={`flex justify-between text-xs font-bold ${theme === "cyber" ? "font-mono text-slate-400" : "font-hand"}`}>
+                  <span>Shipping Allocation to B:</span>
+                  <span className={theme === "cyber" ? "text-cyan-400" : "text-amber-800"}>{decisions.lowEndRegionBAllocation ?? 30}%</span>
                 </div>
                 <input 
                   type="range" 
@@ -442,70 +508,95 @@ export const RdView: React.FC<RdViewProps> = ({
                   step="5"
                   value={decisions.lowEndRegionBAllocation ?? 30}
                   onChange={(e) => updateLowAllocation(parseInt(e.target.value))}
-                  className="w-full accent-amber-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg appearance-none"
+                  className={`w-full cursor-pointer h-1.5 rounded appearance-none ${
+                    theme === "cyber" ? "bg-slate-800 accent-cyan-500" : "bg-stone-300 accent-amber-700"
+                  }`}
                 />
-                <span className="text-[7.5px] text-[#718096] block font-sans">Percentage of total quarterly production shipped to Region B.</span>
+                <span className={`text-[10px] block ${theme === "cyber" ? "text-slate-500" : "text-stone-500 font-sans"}`}>Percentage of total production shipped to Global.</span>
               </div>
             </div>
           </div>
 
           {/* Low End Estimate Outputs */}
-          <div className="border-t border-slate-800/40 pt-4 space-y-3 text-[10px] uppercase">
-            <span className="text-[#718096] font-bold block mb-1">Estimated Customer Attractiveness:</span>
+          <div className={`border-t pt-4 space-y-3 text-xs ${theme === "cyber" ? "border-slate-800 font-mono" : "border-stone-200 font-hand"}`}>
+            <span className={`font-bold block mb-1 ${theme === "cyber" ? "text-slate-400" : "text-stone-500"}`}>Estimated Customer Attractiveness:</span>
             <div className="grid grid-cols-2 gap-4">
-              <div className="bg-slate-950/40 p-3 rounded-xl border border-slate-800/40 space-y-1">
-                <span className="text-slate-400 text-[8px]">R&D Deviation:</span>
-                <div className="font-extrabold text-[#E2E8F0]">{(liveQualityScoreLow * 100).toFixed(0)}% Match</div>
+              <div className={`p-3 rounded border space-y-1 transition-colors ${
+                theme === "cyber" ? "bg-[#0b0e14]/40 border-slate-800" : "bg-[#faf8f5] border border-stone-200"
+              }`}>
+                <span className="text-stone-500 text-[10px]">R&D Deviation:</span>
+                <div className={`font-bold ${theme === "cyber" ? "text-slate-200" : "text-stone-800"}`}>{(liveQualityScoreLow * 100).toFixed(0)}% Match</div>
               </div>
-              <div className="bg-slate-950/40 p-3 rounded-xl border border-slate-800/40 space-y-1">
-                <span className="text-slate-400 text-[8px]">Age Modifier:</span>
-                <div className={`font-extrabold ${liveAgeModLow < 1 ? "text-amber-500" : "text-emerald-400"}`}>{(liveAgeModLow * 100).toFixed(0)}% utility</div>
+              <div className={`p-3 rounded border space-y-1 transition-colors ${
+                theme === "cyber" ? "bg-[#0b0e14]/40 border-slate-800" : "bg-[#faf8f5] border border-stone-200"
+              }`}>
+                <span className="text-stone-500 text-[10px]">Age Modifier:</span>
+                <div className={`font-bold ${liveAgeModLow < 1 ? "text-amber-500" : "text-emerald-500"}`}>{(liveAgeModLow * 100).toFixed(0)}% Utility</div>
               </div>
             </div>
-            <div className="bg-slate-950/60 p-4 rounded-xl border border-slate-800/50 flex justify-between items-center mt-2 shadow-inner">
-              <span className="font-bold text-cyan-400">Projected Domestic Utility:</span>
-              <span className="text-xs text-cyan-400 font-extrabold font-mono bg-cyan-950/25 px-3 py-1 rounded-lg border border-cyan-900/30">{(liveUtilityApexLow).toFixed(2)} pts</span>
+            <div className={`p-4 rounded border flex justify-between items-center mt-2 shadow-inner transition-colors ${
+              theme === "cyber" ? "bg-cyan-950/20 border-cyan-900" : "bg-[#faf8f5] border-stone-300"
+            }`}>
+              <span className={`font-bold ${theme === "cyber" ? "text-cyan-400" : "text-blue-800 font-marker"}`}>Projected Domestic Utility:</span>
+              <span className={`text-base font-extrabold font-mono px-3 py-1 rounded border ${
+                theme === "cyber" ? "bg-cyan-950/40 text-cyan-400 border-cyan-800" : "bg-emerald-50 text-emerald-800 border-emerald-200"
+              }`}>{(liveUtilityApexLow).toFixed(2)} pts</span>
             </div>
           </div>
         </div>
 
         {/* HIGH-END PRODUCT WORKBENCH */}
-        <div className="bg-[#121622]/90 border border-slate-800/60 border-t-4 border-indigo-500 p-6 rounded-2xl shadow-xl space-y-6">
-          <div className="flex justify-between items-center border-b border-slate-800/40 pb-4">
+        <div className={`p-6 rounded-lg shadow-sm space-y-6 relative transition-all duration-300 ${
+          theme === "cyber" 
+            ? "bg-[#151922] border border-slate-800 border-t-4 border-t-indigo-500" 
+            : "bg-[#fcfbf9] border-2 border-stone-800 border-t-8 border-t-indigo-700"
+        }`}>
+          {theme === "sketch" && (
+            <div className="absolute top-0 right-10 w-8 h-4 bg-blue-200/20 masking-tape -translate-y-2.5 rotate-[-1deg]" />
+          )}
+          <div className={`flex justify-between items-center border-b pb-4 ${theme === "cyber" ? "border-slate-800" : "border-stone-200"}`}>
             <div>
-              <h4 className="text-sm font-bold text-[#E2E8F0] uppercase tracking-wider font-mono flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-indigo-500"></span> PrimeX (High-End specs)
+              <h4 className={`text-md font-bold uppercase tracking-wider flex items-center gap-2 ${
+                theme === "cyber" ? "text-slate-100" : "text-stone-800 font-display"
+              }`}>
+                <span className="w-3 h-3 rounded-full bg-indigo-600 border border-stone-800 animate-pulse"></span> PrimeX (High-End Portfolio)
               </h4>
-              <p className="text-[10px] text-slate-400 font-sans mt-0.5">High performance-selective, price-tolerant customer segments</p>
+              <p className={`text-[11px] mt-0.5 ${theme === "cyber" ? "text-slate-500" : "text-stone-500 font-sans"}`}>High performance-selective, price-tolerant customer accounts</p>
             </div>
-            <span className="bg-indigo-950/40 text-indigo-400 border border-indigo-900/50 text-[10px] uppercase font-bold px-3 py-1 rounded-lg">
-              Target E: {(currentExpectedQualityHigh).toFixed(1)}
+            <span className={`text-[10px] uppercase font-bold px-3 py-1 rounded border ${
+              theme === "cyber" ? "bg-indigo-950/40 text-indigo-400 border-indigo-800" : "bg-indigo-50 text-indigo-800 border-indigo-300 font-marker border-2"
+            }`}>
+              Ideal Quality: {(currentExpectedQualityHigh).toFixed(1)}
             </span>
           </div>
 
           {/* Current product specs */}
-          <div className="grid grid-cols-3 gap-4 text-center bg-slate-950/40 p-4 rounded-xl border border-slate-800/40 shadow-inner">
+          <div className={`grid grid-cols-3 gap-4 text-center p-4 rounded border shadow-inner transition-colors ${
+            theme === "cyber" ? "bg-[#0b0e14]/50 border-slate-800" : "bg-[#faf8f5] border-2 border-stone-200"
+          }`}>
             <div className="space-y-1">
-              <span className="text-[8px] text-slate-400 uppercase font-bold">Current Quality</span>
-              <div className="text-sm font-extrabold text-indigo-400">{(company.productQualityHigh).toFixed(2)} pts</div>
+              <span className={`text-[10px] uppercase font-bold ${theme === "cyber" ? "text-slate-500" : "text-stone-500 font-marker"}`}>Current Quality</span>
+              <div className="text-sm font-bold text-indigo-500 font-mono">{(company.productQualityHigh).toFixed(2)} pts</div>
             </div>
             <div className="space-y-1">
-              <span className="text-[8px] text-slate-400 uppercase font-bold">Product Age</span>
-              <div className="text-sm font-extrabold text-amber-500">{company.productAgeHigh} Qtrs</div>
+              <span className={`text-[10px] uppercase font-bold ${theme === "cyber" ? "text-slate-500" : "text-stone-500 font-marker"}`}>Product Age</span>
+              <div className="text-sm font-bold text-amber-500 font-mono">{company.productAgeHigh} Qtrs</div>
             </div>
             <div className="space-y-1">
-              <span className="text-[8px] text-slate-400 uppercase font-bold">Warehouse Stock</span>
-              <div className="text-sm font-extrabold text-slate-300">{company.inventoryHigh} units</div>
+              <span className={`text-[10px] uppercase font-bold ${theme === "cyber" ? "text-slate-500" : "text-stone-500 font-marker"}`}>Warehouse Stock</span>
+              <div className="text-sm font-bold text-slate-400 font-mono">{company.inventoryHigh} units</div>
             </div>
           </div>
 
           {/* Global R&D Input */}
-          <div className="space-y-3 bg-slate-950/40 p-4 rounded-xl border border-slate-800/40 shadow-inner">
-            <span className="text-slate-400 uppercase font-extrabold text-[9px] tracking-wider block">1. Global R&D Investment:</span>
+          <div className={`space-y-3 p-4 rounded border shadow-inner transition-colors ${
+            theme === "cyber" ? "bg-[#0b0e14]/50 border-slate-800" : "bg-[#faf8f5] border-2 border-stone-200"
+          }`}>
+            <span className={`uppercase font-bold text-[11px] tracking-wider block ${theme === "cyber" ? "text-slate-300" : "text-stone-700 font-marker"}`}>1. Global R&D Investment:</span>
             <div className="space-y-2">
-              <div className="flex justify-between text-[10px] uppercase">
-                <span className="text-slate-400">R&D Spec Spend:</span>
-                <span className="text-cyan-400 font-bold">${decisions.highEnd.qualityRDSpend.toLocaleString()}</span>
+              <div className={`flex justify-between text-xs font-bold ${theme === "cyber" ? "font-mono text-slate-400" : "font-hand"}`}>
+                <span>R&D Spec Spend:</span>
+                <span className={theme === "cyber" ? "text-cyan-400" : "text-indigo-800"}>${decisions.highEnd.qualityRDSpend.toLocaleString()}</span>
               </div>
               <input 
                 type="range" 
@@ -514,27 +605,33 @@ export const RdView: React.FC<RdViewProps> = ({
                 step="500"
                 value={decisions.highEnd.qualityRDSpend}
                 onChange={(e) => updateHighEnd("qualityRDSpend", parseInt(e.target.value))}
-                className="w-full accent-cyan-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg appearance-none"
+                className={`w-full cursor-pointer h-1.5 rounded appearance-none ${
+                  theme === "cyber" ? "bg-slate-800 accent-cyan-500" : "bg-stone-300 accent-stone-800"
+                }`}
               />
-              <span className="text-[8.5px] text-[#718096] block font-sans">Any investment &gt; $0 instantly resets product age to 0, avoiding age penalties.</span>
+              <span className={`text-[10px] block ${theme === "cyber" ? "text-slate-500" : "text-stone-500 font-sans"}`}>Spending resets product age to 0, completely avoiding age penalties.</span>
             </div>
           </div>
 
           {/* Regional Decisions Deck */}
-          <div className="space-y-4 border-t border-slate-800/40 pt-4">
-            <span className="text-slate-400 uppercase font-extrabold text-[9px] tracking-wider block">2. Regional Marketing & Sales Control:</span>
+          <div className={`space-y-4 border-t pt-4 ${theme === "cyber" ? "border-slate-800" : "border-stone-200"}`}>
+            <span className={`uppercase font-bold text-[11px] tracking-wider block ${theme === "cyber" ? "text-slate-300" : "text-stone-700 font-marker"}`}>2. Regional Marketing & Prices:</span>
             
             {/* REGION A - DOMESTIC */}
-            <div className="bg-slate-950/20 p-5 rounded-xl border border-slate-800/30 space-y-4 shadow-inner">
-              <div className="text-emerald-400 font-bold text-[10px] uppercase tracking-wider flex items-center gap-2 border-b border-slate-800/20 pb-2">
-                <span className="w-2 h-2 bg-emerald-500 rounded-full"></span> Region A (Domestic Market)
+            <div className={`p-5 rounded border space-y-4 shadow-inner transition-colors ${
+              theme === "cyber" ? "bg-[#0b0e14]/50 border-slate-800" : "bg-[#faf8f5] border-2 border-stone-200"
+            }`}>
+              <div className={`font-bold text-xs uppercase flex items-center gap-2 border-b pb-2 ${
+                theme === "cyber" ? "text-emerald-400 border-slate-800" : "text-emerald-700 border-stone-200 font-marker"
+              }`}>
+                <span className="w-2 h-2 bg-emerald-600 rounded-full border border-stone-800"></span> Region A (Domestic Market)
               </div>
               
               {/* Region A Price */}
               <div className="space-y-2">
-                <div className="flex justify-between text-[9px] uppercase">
-                  <span className="text-slate-400">Unit Price:</span>
-                  <span className="text-white font-bold">${decisions.highEndPriceRegionA ?? decisions.highEnd.price}</span>
+                <div className={`flex justify-between text-xs font-bold ${theme === "cyber" ? "font-mono text-slate-400" : "font-hand"}`}>
+                  <span>Unit Price:</span>
+                  <span className={theme === "cyber" ? "text-cyan-400" : "text-stone-800"}>${decisions.highEndPriceRegionA ?? decisions.highEnd.price}</span>
                 </div>
                 <input 
                   type="range" 
@@ -543,16 +640,18 @@ export const RdView: React.FC<RdViewProps> = ({
                   step="1"
                   value={decisions.highEndPriceRegionA ?? decisions.highEnd.price}
                   onChange={(e) => updateHighPriceA(parseInt(e.target.value))}
-                  className="w-full accent-emerald-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg appearance-none"
+                  className={`w-full cursor-pointer h-1.5 rounded appearance-none ${
+                    theme === "cyber" ? "bg-slate-800 accent-emerald-500" : "bg-stone-300 accent-emerald-700"
+                  }`}
                 />
-                <span className="text-[7.5px] text-rose-400 block font-sans">Price ceiling: ${Math.round(priceCeilingHighA)}</span>
+                <span className={`text-[10px] block ${theme === "cyber" ? "text-red-400" : "text-red-700 font-sans"}`}>Price ceiling: ${Math.round(priceCeilingHighA)}</span>
               </div>
 
               {/* Region A Marketing */}
               <div className="space-y-2">
-                <div className="flex justify-between text-[9px] uppercase">
-                  <span className="text-slate-400">Marketing Spend:</span>
-                  <span className="text-white font-bold">${(decisions.highEndMarketingRegionA ?? decisions.highEnd.marketingSpend).toLocaleString()}</span>
+                <div className={`flex justify-between text-xs font-bold ${theme === "cyber" ? "font-mono text-slate-400" : "font-hand"}`}>
+                  <span>Marketing Spend:</span>
+                  <span className={theme === "cyber" ? "text-cyan-400" : "text-stone-800"}>${(decisions.highEndMarketingRegionA ?? decisions.highEnd.marketingSpend).toLocaleString()}</span>
                 </div>
                 <input 
                   type="range" 
@@ -561,22 +660,28 @@ export const RdView: React.FC<RdViewProps> = ({
                   step="500"
                   value={decisions.highEndMarketingRegionA ?? decisions.highEnd.marketingSpend}
                   onChange={(e) => updateHighMarketingA(parseInt(e.target.value))}
-                  className="w-full accent-emerald-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg appearance-none"
+                  className={`w-full cursor-pointer h-1.5 rounded appearance-none ${
+                    theme === "cyber" ? "bg-slate-800 accent-emerald-500" : "bg-stone-300 accent-emerald-700"
+                  }`}
                 />
               </div>
             </div>
 
             {/* REGION B - INTERNATIONAL */}
-            <div className="bg-slate-950/20 p-5 rounded-xl border border-slate-800/30 space-y-4 shadow-inner">
-              <div className="text-indigo-400 font-bold text-[10px] uppercase tracking-wider flex items-center gap-2 border-b border-slate-800/20 pb-2">
-                <span className="w-2 h-2 bg-indigo-400 rounded-full"></span> Region B (Global Market)
+            <div className={`p-5 rounded border space-y-4 shadow-inner transition-colors ${
+              theme === "cyber" ? "bg-[#0b0e14]/50 border-slate-800" : "bg-[#faf8f5] border-2 border-stone-200"
+            }`}>
+              <div className={`font-bold text-xs uppercase flex items-center gap-2 border-b pb-2 ${
+                theme === "cyber" ? "text-indigo-400 border-slate-800" : "text-indigo-700 border-stone-200 font-marker"
+              }`}>
+                <span className="w-2 h-2 bg-indigo-600 rounded-full border border-stone-800"></span> Region B (Global Market)
               </div>
               
               {/* Region B Price */}
               <div className="space-y-2">
-                <div className="flex justify-between text-[9px] uppercase">
-                  <span className="text-slate-400">Unit Price:</span>
-                  <span className="text-white font-bold">${decisions.highEndPriceRegionB ?? 210}</span>
+                <div className={`flex justify-between text-xs font-bold ${theme === "cyber" ? "font-mono text-slate-400" : "font-hand"}`}>
+                  <span>Unit Price:</span>
+                  <span className={theme === "cyber" ? "text-cyan-400" : "text-stone-800"}>${decisions.highEndPriceRegionB ?? 210}</span>
                 </div>
                 <input 
                   type="range" 
@@ -585,16 +690,18 @@ export const RdView: React.FC<RdViewProps> = ({
                   step="1"
                   value={decisions.highEndPriceRegionB ?? 210}
                   onChange={(e) => updateHighPriceB(parseInt(e.target.value))}
-                  className="w-full accent-indigo-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg appearance-none"
+                  className={`w-full cursor-pointer h-1.5 rounded appearance-none ${
+                    theme === "cyber" ? "bg-slate-800 accent-cyan-500" : "bg-stone-300 accent-indigo-700"
+                  }`}
                 />
-                <span className="text-[7.5px] text-rose-400 block font-sans">Price ceiling (adjusted): ${Math.round(priceCeilingHighB)}</span>
+                <span className={`text-[10px] block ${theme === "cyber" ? "text-red-400" : "text-red-700 font-sans"}`}>Price ceiling (adjusted): ${Math.round(priceCeilingHighB)}</span>
               </div>
 
               {/* Region B Marketing */}
               <div className="space-y-2">
-                <div className="flex justify-between text-[9px] uppercase">
-                  <span className="text-slate-400">Marketing Spend:</span>
-                  <span className="text-white font-bold">${(decisions.highEndMarketingRegionB ?? 4000).toLocaleString()}</span>
+                <div className={`flex justify-between text-xs font-bold ${theme === "cyber" ? "font-mono text-slate-400" : "font-hand"}`}>
+                  <span>Marketing Spend:</span>
+                  <span className={theme === "cyber" ? "text-cyan-400" : "text-stone-800"}>${(decisions.highEndMarketingRegionB ?? 4000).toLocaleString()}</span>
                 </div>
                 <input 
                   type="range" 
@@ -603,15 +710,17 @@ export const RdView: React.FC<RdViewProps> = ({
                   step="500"
                   value={decisions.highEndMarketingRegionB ?? 4000}
                   onChange={(e) => updateHighMarketingB(parseInt(e.target.value))}
-                  className="w-full accent-indigo-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg appearance-none"
+                  className={`w-full cursor-pointer h-1.5 rounded appearance-none ${
+                    theme === "cyber" ? "bg-slate-800 accent-cyan-500" : "bg-stone-300 accent-indigo-700"
+                  }`}
                 />
               </div>
 
               {/* Region B Shipping Allocation */}
-              <div className="space-y-2 border-t border-slate-800/20 pt-3">
-                <div className="flex justify-between text-[9px] uppercase">
-                  <span className="text-slate-400">Shipping Allocation to B:</span>
-                  <span className="text-amber-400 font-bold">{decisions.highEndRegionBAllocation ?? 30}%</span>
+              <div className={`space-y-2 border-t pt-3 ${theme === "cyber" ? "border-slate-800" : "border-stone-200"}`}>
+                <div className={`flex justify-between text-xs font-bold ${theme === "cyber" ? "font-mono text-slate-400" : "font-hand"}`}>
+                  <span>Shipping Allocation to B:</span>
+                  <span className={theme === "cyber" ? "text-cyan-400" : "text-amber-800"}>{decisions.highEndRegionBAllocation ?? 30}%</span>
                 </div>
                 <input 
                   type="range" 
@@ -620,29 +729,39 @@ export const RdView: React.FC<RdViewProps> = ({
                   step="5"
                   value={decisions.highEndRegionBAllocation ?? 30}
                   onChange={(e) => updateHighAllocation(parseInt(e.target.value))}
-                  className="w-full accent-amber-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg appearance-none"
+                  className={`w-full cursor-pointer h-1.5 rounded appearance-none ${
+                    theme === "cyber" ? "bg-slate-800 accent-cyan-500" : "bg-stone-300 accent-amber-700"
+                  }`}
                 />
-                <span className="text-[7.5px] text-[#718096] block font-sans">Percentage of total quarterly production shipped to Region B.</span>
+                <span className={`text-[10px] block ${theme === "cyber" ? "text-slate-500" : "text-stone-500 font-sans"}`}>Percentage of total production shipped to Global.</span>
               </div>
             </div>
           </div>
 
           {/* High End Estimate Outputs */}
-          <div className="border-t border-slate-800/40 pt-4 space-y-3 text-[10px] uppercase">
-            <span className="text-[#718096] font-bold block mb-1">Estimated Customer Attractiveness:</span>
+          <div className={`border-t pt-4 space-y-3 text-xs ${theme === "cyber" ? "border-slate-800 font-mono" : "border-stone-200 font-hand"}`}>
+            <span className={`font-bold block mb-1 ${theme === "cyber" ? "text-slate-400" : "text-stone-500"}`}>Estimated Customer Attractiveness:</span>
             <div className="grid grid-cols-2 gap-4">
-              <div className="bg-slate-950/40 p-3 rounded-xl border border-slate-800/40 space-y-1">
-                <span className="text-slate-400 text-[8px]">R&D Deviation:</span>
-                <div className="font-extrabold text-[#E2E8F0]">{(liveQualityScoreHigh * 100).toFixed(0)}% Match</div>
+              <div className={`p-3 rounded border space-y-1 transition-colors ${
+                theme === "cyber" ? "bg-[#0b0e14]/40 border-slate-800" : "bg-[#faf8f5] border border-stone-200"
+              }`}>
+                <span className="text-stone-500 text-[10px]">R&D Deviation:</span>
+                <div className={`font-bold ${theme === "cyber" ? "text-slate-200" : "text-stone-800"}`}>{(liveQualityScoreHigh * 100).toFixed(0)}% Match</div>
               </div>
-              <div className="bg-slate-950/40 p-3 rounded-xl border border-slate-800/40 space-y-1">
-                <span className="text-slate-400 text-[8px]">Age Modifier:</span>
-                <div className={`font-extrabold ${liveAgeModHigh < 1 ? "text-amber-500" : "text-emerald-400"}`}>{(liveAgeModHigh * 100).toFixed(0)}% utility</div>
+              <div className={`p-3 rounded border space-y-1 transition-colors ${
+                theme === "cyber" ? "bg-[#0b0e14]/40 border-slate-800" : "bg-[#faf8f5] border border-stone-200"
+              }`}>
+                <span className="text-stone-500 text-[10px]">Age Modifier:</span>
+                <div className={`font-bold ${liveAgeModHigh < 1 ? "text-amber-500" : "text-emerald-500"}`}>{(liveAgeModHigh * 100).toFixed(0)}% Utility</div>
               </div>
             </div>
-            <div className="bg-slate-950/60 p-4 rounded-xl border border-slate-800/50 flex justify-between items-center mt-2 shadow-inner">
-              <span className="font-bold text-indigo-400">Projected Domestic Utility:</span>
-              <span className="text-xs text-indigo-400 font-extrabold font-mono bg-indigo-950/25 px-3 py-1 rounded-lg border border-indigo-900/30 font-mono">{(liveUtilityApexHigh).toFixed(2)} pts</span>
+            <div className={`p-4 rounded border flex justify-between items-center mt-2 shadow-inner transition-colors ${
+              theme === "cyber" ? "bg-indigo-950/20 border-indigo-900" : "bg-[#faf8f5] border-stone-300"
+            }`}>
+              <span className={`font-bold ${theme === "cyber" ? "text-indigo-400" : "text-indigo-800 font-marker"}`}>Projected Domestic Utility:</span>
+              <span className={`text-base font-extrabold font-mono px-3 py-1 rounded border ${
+                theme === "cyber" ? "bg-indigo-950/40 text-indigo-400 border-indigo-800" : "bg-[#faf8f5] text-indigo-800 border-stone-300"
+              }`}>{(liveUtilityApexHigh).toFixed(2)} pts</span>
             </div>
           </div>
         </div>

@@ -1,8 +1,113 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Caveat:wght@400;700&family=Architects+Daughter&family=Patrick+Hand&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --font-display: "Space Grotesk", sans-serif;
+  --font-sketch: "Caveat", cursive;
+  --font-marker: "Architects Daughter", sans-serif;
+  --font-hand: "Patrick Hand", sans-serif;
+}
+
+/* Paper Theme Base Overrides */
+.paper-bg {
+  background-color: #f7f4eb;
+  background-image: 
+    radial-gradient(#e2d9c3 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+.sketch-card {
+  background-color: #ffffff;
+  border: 2px solid #2e2a22;
+  box-shadow: 4px 4px 0px 0px #2e2a22;
+  border-radius: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sketch-card:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px 0px #2e2a22;
+}
+
+.sketch-btn {
+  background-color: #ffffff;
+  border: 2px solid #2e2a22;
+  box-shadow: 3px 3px 0px 0px #2e2a22;
+  border-radius: 6px;
+  font-family: var(--font-hand), sans-serif;
+  transition: all 0.15s ease;
+}
+
+.sketch-btn:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px 0px #2e2a22;
+}
+
+.sketch-btn-primary {
+  background-color: #e0f2fe; /* light blue pen ink */
+  border: 2px solid #2e2a22;
+  box-shadow: 3px 3px 0px 0px #2e2a22;
+  border-radius: 6px;
+  font-family: var(--font-hand), sans-serif;
+  transition: all 0.15s ease;
+}
+
+.sketch-btn-primary:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px 0px #2e2a22;
+  background-color: #bae6fd;
+}
+
+.sketch-btn-danger {
+  background-color: #fee2e2; /* red grading pen */
+  border: 2px solid #2e2a22;
+  box-shadow: 3px 3px 0px 0px #2e2a22;
+  border-radius: 6px;
+  font-family: var(--font-hand), sans-serif;
+  transition: all 0.15s ease;
+}
+
+.sketch-btn-danger:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px 0px #2e2a22;
+  background-color: #fca5a5;
+}
+
+/* Vintage Masking Tape Decoration */
+.masking-tape {
+  background-color: rgba(253, 224, 71, 0.5); /* Semi-translucent tape */
+  border-left: 2px dashed rgba(202, 138, 4, 0.3);
+  border-right: 2px dashed rgba(202, 138, 4, 0.3);
+  box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.handwritten-highlight {
+  background-color: rgba(254, 240, 138, 0.6); /* highlighter yellow */
+  padding: 1px 4px;
+  border-radius: 2px;
+}
+
+.handwritten-circle {
+  position: relative;
+}
+
+.handwritten-circle::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border: 2px solid rgba(220, 38, 38, 0.45); /* sketchy red circle */
+  border-radius: 50% 45% 55% 48% / 48% 53% 47% 52%;
+  pointer-events: none;
+  transform: rotate(-1.5deg);
+}
+
+/* Page Binder Spiral Rings */
+.notebook-binder {
+  background: linear-gradient(90deg, #e5e5e5 0%, #ffffff 50%, #d4d4d4 100%);
+  border-radius: 4px;
 }

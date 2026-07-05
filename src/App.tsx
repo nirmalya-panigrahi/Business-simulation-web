@@ -46,6 +46,16 @@ import { HrView } from "./components/HrView";
 import { FinanceView } from "./components/FinanceView";
 
 export default function App() {
+  // Theme state to toggle between sketch / cyber
+  const [theme, setTheme] = useState<"sketch" | "cyber">((() => {
+    const saved = localStorage.getItem("tycoon-theme");
+    return (saved === "cyber" || saved === "sketch") ? saved : "sketch";
+  }) as () => "sketch" | "cyber");
+
+  useEffect(() => {
+    localStorage.setItem("tycoon-theme", theme);
+  }, [theme]);
+
   // Config state (allows playtesters to adjust parameters live)
   const [config, setConfig] = useState<GameConfig>(DEFAULT_CONFIG);
   const [showConfigModal, setShowConfigModal] = useState(false);
@@ -491,44 +501,105 @@ export default function App() {
   const currentCompanies = engine?.companies ?? [];
 
   return (
-    <div className="min-h-screen bg-[#07090E] text-[#E2E8F0] font-sans antialiased selection:bg-cyan-500/20 selection:text-cyan-300 pb-12">
+    <div className={`min-h-screen pb-12 relative overflow-hidden transition-colors duration-300 ${
+      theme === "cyber" 
+        ? "bg-[#0b0e14] text-slate-100 font-mono antialiased selection:bg-cyan-500/30 selection:text-white" 
+        : "paper-bg text-[#2e2a22] font-sans antialiased selection:bg-amber-200 selection:text-[#2e2a22]"
+    }`}>
       
-      {/* Toast Overlay */}
+      {/* Absolute Decorative Background Elements (only for sketch theme) */}
+      {theme === "sketch" && (
+        <>
+          <div className="absolute top-24 left-10 w-32 h-32 rounded-full border-2 border-amber-900/5 pointer-events-none" style={{ borderRadius: "48% 52% 43% 57% / 50% 48% 52% 50%" }} />
+          <div className="absolute top-1/2 right-12 w-48 h-48 rounded-full border-4 border-amber-900/5 pointer-events-none" style={{ borderRadius: "41% 59% 47% 53% / 44% 56% 44% 56%" }} />
+        </>
+      )}
+      
+      {/* Toast Overlay Styled appropriately */}
       {toastMessage && (
-        <div className="fixed top-6 right-6 z-50 bg-slate-900/90 text-[#E2E8F0] font-mono py-4 px-6 rounded-2xl shadow-2xl border border-slate-800 flex items-center gap-3 animate-bounce">
-          <CheckCircle2 size={18} className="text-cyan-400" />
-          <span className="text-sm font-medium">{toastMessage}</span>
-        </div>
+        theme === "cyber" ? (
+          <div className="fixed top-6 right-6 z-50 bg-[#0f172a] text-cyan-400 border border-cyan-500 py-3 px-5 rounded shadow-[0_0_15px_rgba(6,182,212,0.15)] flex items-center gap-3 animate-pulse font-mono text-xs">
+            <CheckCircle2 size={16} className="text-cyan-400" />
+            <span className="font-bold tracking-wider">{toastMessage}</span>
+          </div>
+        ) : (
+          <div className="fixed top-6 right-6 z-50 bg-[#fffbeb] text-[#854d0e] border-2 border-[#ca8a04] py-4 px-6 rounded-lg shadow-lg flex items-center gap-3 animate-bounce font-hand text-base">
+            <CheckCircle2 size={20} className="text-[#ca8a04]" />
+            <span className="font-bold tracking-wide">{toastMessage}</span>
+            <div className="absolute -top-1 -left-1 w-3 h-3 bg-[#fde047] rotate-45 border-r border-b border-[#ca8a04]/40" />
+          </div>
+        )
       )}
 
-      {/* TOP HEADER STATUS BAR - Rounded & Spaced */}
-      <header className="border-b border-slate-800/80 bg-[#0B0E14]/85 backdrop-blur-md px-8 py-5 sticky top-0 z-40 shadow-lg shadow-black/10">
+      {/* TOP HEADER STATUS BAR */}
+      <header className={`sticky top-0 z-40 transition-all duration-300 ${
+        theme === "cyber" 
+          ? "border-b border-slate-800 bg-[#121622]/95 backdrop-blur px-8 py-5 shadow-lg" 
+          : "border-b-4 border-double border-[#2e2a22] bg-[#fcfbf9] px-8 py-5 shadow-sm"
+      }`}>
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-center gap-5">
           <div className="flex items-center gap-6">
             <div className="flex flex-col">
-              <span className="text-[9px] uppercase tracking-widest text-[#718096] font-bold font-mono">SIMULATION EXECUTIVE SUITE</span>
-              <span className="text-xl font-mono text-cyan-400 font-extrabold tracking-widest">
-                QUARTERLY TYCOON <span className="text-xs text-[#718096] font-sans font-normal ml-1.5 bg-slate-800/40 px-2.5 py-1 rounded-full border border-slate-800/50">v2.5 Advanced Portfolio Engine</span>
+              <span className={`text-[10px] uppercase tracking-widest ${theme === "cyber" ? "text-cyan-500/70 font-mono" : "font-marker text-stone-500"}`}>
+                ★ ENTERPRISE SIM LABS DIRECTIVE ★
+              </span>
+              <span className={`font-display font-extrabold tracking-tight relative ${
+                theme === "cyber" ? "text-cyan-400 text-2xl" : "text-[#2e2a22] text-3xl"
+              }`}>
+                THE QUARTERLY TYCOON
+                <span className={`absolute -top-3 -right-6 text-[10px] px-1 py-0.5 rounded rotate-12 font-bold uppercase tracking-widest ${
+                  theme === "cyber" ? "bg-cyan-950/80 text-cyan-400 border border-cyan-500/40" : "font-sketch text-red-600 border border-red-600"
+                }`}>v2.5</span>
               </span>
             </div>
-            <div className="h-8 w-[1px] bg-slate-800 hidden lg:block"></div>
-            <div className="flex flex-col hidden lg:flex font-mono">
-              <span className="text-[9px] uppercase tracking-widest text-[#718096] font-bold">Fiscial Quarter</span>
-              <span className="text-sm font-bold text-[#E2E8F0]">
-                Q{round} <span className="text-[10px] text-cyan-500/80 bg-cyan-950/20 px-2 py-0.5 rounded border border-cyan-900/30 font-semibold ml-1.5">Year {Math.floor((round - 1) / 4) + 1}</span>
+            <div className={`h-10 w-[2px] hidden lg:block ${theme === "cyber" ? "bg-slate-800" : "bg-[#2e2a22]"}`}></div>
+            <div className={`flex flex-col hidden lg:flex ${theme === "cyber" ? "font-mono" : "font-hand"}`}>
+              <span className={`text-[11px] uppercase tracking-widest ${theme === "cyber" ? "text-slate-500" : "text-stone-500 font-bold"}`}>Ledger Period</span>
+              <span className={`text-xl font-bold flex items-center gap-1.5 ${theme === "cyber" ? "text-slate-200" : "text-[#2e2a22]"}`}>
+                Fiscal Quarter #{round} 
+                <span className={`text-[11px] px-2 py-0.5 rounded border-2 border-dashed font-bold ${
+                  theme === "cyber" ? "text-cyan-400 bg-cyan-950/40 border-cyan-800" : "text-blue-700 bg-blue-50 border-blue-300"
+                }`}>Year {Math.floor((round - 1) / 4) + 1}</span>
               </span>
             </div>
           </div>
 
           {/* UTILITY CONTROLS */}
           <div className="flex flex-wrap items-center gap-3">
+            {/* Theme Toggle Button */}
+            <button
+              id="theme-toggle-btn"
+              onClick={() => setTheme(theme === "sketch" ? "cyber" : "sketch")}
+              className={
+                theme === "cyber"
+                  ? "flex items-center gap-1.5 px-4 py-2 text-xs font-bold uppercase tracking-wider text-amber-500 bg-[#151922] border border-amber-800 hover:bg-amber-950/40 hover:border-amber-400 rounded transition"
+                  : "sketch-btn-primary flex items-center gap-1.5 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#2e2a22]"
+              }
+            >
+              {theme === "cyber" ? (
+                <>
+                  <FileText size={14} className="text-amber-500" />
+                  Drafting Theme
+                </>
+              ) : (
+                <>
+                  <Cpu size={14} className="text-blue-600 animate-pulse" />
+                  Cyber UI
+                </>
+              )}
+            </button>
+
             <button 
               id="help-btn"
               onClick={() => setShowHelpModal(true)}
-              className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest bg-slate-900/40 border border-slate-800 hover:border-cyan-500/50 hover:bg-[#1C2330] transition-all px-4 py-2.5 rounded-xl text-[#E2E8F0] font-mono shadow-md"
+              className={
+                theme === "cyber"
+                  ? "flex items-center gap-1.5 px-4 py-2 text-xs font-bold uppercase tracking-wider text-cyan-400 bg-[#151922] border border-cyan-800 hover:bg-cyan-950/40 hover:border-cyan-400 rounded transition"
+                  : "sketch-btn flex items-center gap-1.5 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#2e2a22] hover:bg-stone-50"
+              }
             >
-              <HelpCircle size={14} className="text-cyan-400" />
-              How It Works
+              <HelpCircle size={14} className={theme === "cyber" ? "text-cyan-400" : "text-blue-600"} />
+              Manual
             </button>
             <button 
               id="json-test-btn"
@@ -536,23 +607,35 @@ export default function App() {
                 setJsonOutput(executeTestSimulationRun());
                 setShowJSONModal(true);
               }}
-              className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest bg-slate-900/40 border border-slate-800 hover:border-cyan-500/50 hover:bg-[#1C2330] transition-all px-4 py-2.5 rounded-xl text-[#E2E8F0] font-mono shadow-md"
+              className={
+                theme === "cyber"
+                  ? "flex items-center gap-1.5 px-4 py-2 text-xs font-bold uppercase tracking-wider text-cyan-400 bg-[#151922] border border-cyan-800 hover:bg-cyan-950/40 hover:border-cyan-400 rounded transition"
+                  : "sketch-btn flex items-center gap-1.5 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#2e2a22] hover:bg-stone-50"
+              }
             >
-              <Code size={14} className="text-cyan-400" />
-              Engine Test JSON
+              <Code size={14} className={theme === "cyber" ? "text-cyan-400" : "text-[#2e2a22]"} />
+              JSON Report
             </button>
             <button 
               id="config-btn"
               onClick={() => setShowConfigModal(true)}
-              className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest bg-slate-900/40 border border-slate-800 hover:border-indigo-500/50 hover:bg-[#1C2330] transition-all px-4 py-2.5 rounded-xl text-[#E2E8F0] font-mono shadow-md"
+              className={
+                theme === "cyber"
+                  ? "flex items-center gap-1.5 px-4 py-2 text-xs font-bold uppercase tracking-wider text-orange-400 bg-[#151922] border border-orange-800 hover:bg-orange-950/40 hover:border-orange-400 rounded transition"
+                  : "sketch-btn flex items-center gap-1.5 px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#2e2a22] hover:bg-stone-50"
+              }
             >
-              <Settings size={14} className="text-[#818cf8]" />
-              Simulation Weights
+              <Settings size={14} className="text-orange-600" />
+              Weights
             </button>
             <button 
               id="reset-btn"
               onClick={() => handleRestart()}
-              className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest bg-slate-900/40 border border-rose-950/60 hover:bg-rose-950/20 hover:border-rose-500 text-rose-400 transition-all px-4 py-2.5 rounded-xl font-mono shadow-md"
+              className={
+                theme === "cyber"
+                  ? "flex items-center gap-1.5 px-4 py-2 text-xs font-bold uppercase tracking-wider text-rose-400 bg-[#151922] border border-rose-800 hover:bg-rose-950/40 hover:border-rose-400 rounded transition"
+                  : "sketch-btn-danger flex items-center gap-1.5 px-4 py-2 text-xs font-bold uppercase tracking-wider hover:opacity-90"
+              }
             >
               <RefreshCw size={14} />
               Reset Sim
@@ -561,216 +644,295 @@ export default function App() {
         </div>
       </header>
 
-      {/* CORE LAYOUT WITH CORPORATE DEPT DRAWER SIDEBAR - Spaced & Curved */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+      {/* CORE LAYOUT WITH STICKY NOTES AND BINDER PANEL */}
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 relative">
         
         {/* SIDE BAR OPERATIONS PANEL */}
-        <aside className="lg:col-span-3 space-y-6 font-mono">
-          {/* ADVANCE PERIOD TURN BOARD */}
-          <div className="bg-slate-900/30 border border-slate-800/60 p-5 rounded-2xl space-y-4 shadow-xl">
-            <span className="text-[9px] uppercase tracking-widest text-slate-400 font-bold block border-b border-slate-800/50 pb-2">FISCAL OPERATIONS</span>
-            <p className="text-[11px] text-[#718096] leading-relaxed font-sans">
-              Advance the quarter to process pricing, workforce dynamics, Lean reductions, and interest cycles.
+        <aside className="lg:col-span-3 space-y-8">
+          
+          {/* STICKY NOTE 1: COMMIT DECISIONS */}
+          <div className={`p-6 rounded-lg space-y-4 shadow-md relative overflow-hidden transition-all duration-300 ${
+            theme === "cyber"
+              ? "bg-[#151921] border border-slate-800 text-slate-100"
+              : "bg-[#fffbeb] border-2 border-amber-900/30 text-amber-950 rotate-[-0.7deg]"
+          }`}>
+            {/* Top Tape strip (sketch only) */}
+            {theme === "sketch" && (
+              <div className="absolute top-0 left-1/3 right-1/3 h-4 masking-tape -translate-y-2 opacity-80" />
+            )}
+            <div className={`flex justify-between items-center pb-1 border-b ${
+              theme === "cyber" ? "border-slate-800" : "border-amber-900/10"
+            }`}>
+              <span className={`text-[11px] uppercase tracking-widest ${
+                theme === "cyber" ? "text-cyan-400 font-mono" : "font-marker text-[#854d0e]"
+              }`}>★ FISCAL ACTION</span>
+              <span className={theme === "cyber" ? "text-rose-400 text-xs font-bold" : "text-xs font-sketch text-red-600 font-bold"}>URGENT</span>
+            </div>
+            <p className={`text-xs leading-relaxed ${
+              theme === "cyber" ? "text-slate-400 font-mono" : "text-amber-950 font-hand text-base"
+            }`}>
+              Seal your corporate logs and post your quarterly ledger to the Sim Labs ledger board. Let's process the market dynamics.
             </p>
             <button
               id="advance-btn"
               onClick={handleProcessTurn}
-              className="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2.5 text-xs uppercase tracking-wider transition-all duration-300 hover:shadow-lg hover:shadow-cyan-900/30"
+              className={
+                theme === "cyber"
+                  ? "w-full bg-[#0891b2] hover:bg-[#06b6d4] text-black font-mono font-bold py-3 px-4 rounded-lg shadow-[0_0_15px_rgba(6,182,212,0.25)] text-xs uppercase tracking-wider transition-all active:translate-y-[1px]"
+                  : "w-full bg-[#3b82f6] hover:bg-[#2563eb] text-white font-marker py-3 px-4 rounded border-2 border-stone-800 shadow-[3px_3px_0px_0px_rgba(46,42,34,1)] text-sm uppercase tracking-wide transition-all active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0px_0px_rgba(46,42,34,1)]"
+              }
             >
-              <Play size={14} fill="currentColor" />
-              Commit Decisions
+              Commit Ledger
             </button>
           </div>
 
-          {/* BRAND AND CASH METRIC HUD */}
-          <div className="bg-slate-900/30 border border-slate-800/60 p-5 rounded-2xl space-y-4 shadow-xl">
-            <span className="text-[9px] uppercase tracking-widest text-slate-400 font-bold block border-b border-slate-800/50 pb-2">Apex Corp Live HUD</span>
+          {/* STICKY NOTE 2: METRICS HUD */}
+          <div className={`p-6 rounded-lg space-y-4 shadow-md relative overflow-hidden transition-all duration-300 ${
+            theme === "cyber"
+              ? "bg-[#151921] border border-slate-800 text-slate-100"
+              : "bg-[#f0f9ff] border-2 border-sky-900/20 text-sky-950 rotate-[0.5deg]"
+          }`}>
+            {/* Corner paperclip detail / decoration */}
+            {theme === "sketch" && (
+              <>
+                <div className="absolute top-2 right-4 w-4 h-8 border-2 border-stone-400 rounded-full opacity-60 rotate-45 pointer-events-none" />
+                <span className="text-[11px] font-marker tracking-widest text-sky-800 uppercase block border-b border-sky-950/10 pb-1">APEX CORP MEMO HUD</span>
+              </>
+            )}
+            {theme === "cyber" && (
+              <span className="text-[11px] font-mono tracking-widest text-cyan-400 uppercase block border-b border-slate-800 pb-1">APEX CORP METRICS HUD</span>
+            )}
             
-            <div className="space-y-2.5 text-[10px] uppercase font-mono">
-              <div className="flex justify-between items-center bg-slate-950/60 p-3 rounded-xl border border-slate-800/40 shadow-inner">
-                <span className="text-slate-400 text-[8px]">Cash Pool:</span>
-                <span className={`font-bold text-xs ${latestApex.cash >= 0 ? "text-emerald-400" : "text-rose-500"}`}>
+            <div className={`space-y-3 ${theme === "cyber" ? "font-mono" : "font-hand text-base"}`}>
+              <div className={`flex justify-between items-center p-2.5 rounded border ${
+                theme === "cyber" ? "bg-[#0b0e14] border-slate-800" : "bg-white/70 border-sky-200"
+              }`}>
+                <span className={`text-[10px] uppercase ${theme === "cyber" ? "text-slate-500" : "text-stone-500 font-marker"}`}>Cash Pool:</span>
+                <span className={`font-bold ${theme === "cyber" ? "text-emerald-400" : latestApex.cash >= 0 ? "text-emerald-700" : "text-rose-700"} ${theme === "cyber" ? "" : "text-lg"}`}>
                   ${Math.round(latestApex.cash).toLocaleString()}
                 </span>
               </div>
-              <div className="flex justify-between items-center bg-slate-950/60 p-3 rounded-xl border border-slate-800/40 shadow-inner">
-                <span className="text-slate-400 text-[8px]">Share Value:</span>
-                <span className="font-bold text-xs text-cyan-400">
+              <div className={`flex justify-between items-center p-2.5 rounded border ${
+                theme === "cyber" ? "bg-[#0b0e14] border-slate-800" : "bg-white/70 border-sky-200"
+              }`}>
+                <span className={`text-[10px] uppercase ${theme === "cyber" ? "text-slate-500" : "text-stone-500 font-marker"}`}>Share Price:</span>
+                <span className={`font-bold ${theme === "cyber" ? "text-cyan-400" : "text-blue-700"} ${theme === "cyber" ? "" : "text-lg"}`}>
                   ${latestApex.stockPrice.toFixed(2)}
                 </span>
               </div>
-              <div className="flex justify-between items-center bg-slate-950/60 p-3 rounded-xl border border-slate-800/40 shadow-inner">
-                <span className="text-slate-400 text-[8px]">Brand Authority:</span>
-                <span className="font-bold text-xs text-indigo-400">
+              <div className={`flex justify-between items-center p-2.5 rounded border ${
+                theme === "cyber" ? "bg-[#0b0e14] border-slate-800" : "bg-white/70 border-sky-200"
+              }`}>
+                <span className={`text-[10px] uppercase ${theme === "cyber" ? "text-slate-500" : "text-stone-500 font-marker"}`}>Brand Index:</span>
+                <span className={`font-bold ${theme === "cyber" ? "text-purple-400" : "text-purple-700"} ${theme === "cyber" ? "" : "text-lg"}`}>
                   {latestApex.brandAwareness.toFixed(1)}%
                 </span>
               </div>
             </div>
           </div>
 
-          {/* ENGINE DISCLOSURE STATUS INFO CARD */}
-          <div className="bg-slate-900/30 border border-slate-800/60 p-5 rounded-2xl space-y-3 text-[10px] leading-relaxed shadow-xl">
-            <span className="text-[9px] uppercase tracking-widest text-slate-400 font-bold block border-b border-slate-800/50 pb-2">Engine Status Overview</span>
-            <div className="font-sans text-slate-400 space-y-2">
-              <div className="flex justify-between border-b border-slate-800/20 pb-1.5 mt-1 font-mono text-[9px]">
-                <span>Q1 - Phase 1:</span>
-                <span className="text-emerald-400 font-bold bg-emerald-950/20 px-1.5 py-0.5 rounded border border-emerald-900/20">UNLOCKED</span>
+          {/* STICKY NOTE 3: SIM LABS NOTEPAD */}
+          <div className={`p-5 rounded-lg space-y-3 shadow-md relative transition-all duration-300 ${
+            theme === "cyber"
+              ? "bg-[#151921] border border-slate-800 text-slate-100"
+              : "bg-[#fcfbf9] border-2 border-stone-800 text-[#2e2a22]"
+          }`}>
+            {theme === "sketch" && (
+              <div className="absolute top-0 left-1/4 right-1/4 h-4 masking-tape -translate-y-2 opacity-80" />
+            )}
+            <span className={`text-[11px] uppercase block pb-1 border-b ${
+              theme === "cyber" ? "font-mono tracking-widest text-cyan-400 border-slate-800" : "font-marker tracking-widest text-stone-700 border-stone-200"
+            }`}>QUARTER STATUS CONTROL</span>
+            <div className={`space-y-2.5 ${theme === "cyber" ? "font-mono text-xs" : "font-hand text-base"}`}>
+              <div className={`flex justify-between items-center border-b pb-1 ${theme === "cyber" ? "border-slate-800/55" : "border-stone-100"}`}>
+                <span>Phase 1 (Q1):</span>
+                <span className={theme === "cyber" ? "text-cyan-400 font-bold" : "text-blue-700 font-bold"}>COMPLETED</span>
               </div>
-              <div className="flex justify-between border-b border-slate-800/20 pb-1.5 mt-1 font-mono text-[9px]">
-                <span>Q2 - Phase 2:</span>
-                <span className={round >= 2 ? "text-emerald-400 font-bold bg-emerald-950/20 px-1.5 py-0.5 rounded border border-emerald-900/20" : "text-amber-500 font-bold bg-amber-950/15 px-1.5 py-0.5 rounded border border-amber-900/20"}>
-                  {round >= 2 ? "UNLOCKED" : "LOCKED"}
+              <div className={`flex justify-between items-center border-b pb-1 ${theme === "cyber" ? "border-slate-800/55" : "border-stone-100"}`}>
+                <span>Phase 2 (Q2):</span>
+                <span className={round >= 2 ? (theme === "cyber" ? "text-cyan-400 font-bold" : "text-blue-700 font-bold") : (theme === "cyber" ? "text-slate-600" : "text-stone-400")}>
+                  {round >= 2 ? "OPENED" : "LOCKED"}
                 </span>
               </div>
-              <div className="flex justify-between border-b border-slate-800/20 pb-1.5 mt-1 font-mono text-[9px]">
-                <span>Q3 - Phase 3:</span>
-                <span className={round >= 3 ? "text-emerald-400 font-bold bg-emerald-950/20 px-1.5 py-0.5 rounded border border-emerald-900/20" : "text-amber-500 font-bold bg-amber-950/15 px-1.5 py-0.5 rounded border border-amber-900/20"}>
-                  {round >= 3 ? "UNLOCKED" : "LOCKED"}
+              <div className={`flex justify-between items-center border-b pb-1 ${theme === "cyber" ? "border-slate-800/55" : "border-stone-100"}`}>
+                <span>Phase 3 (Q3):</span>
+                <span className={round >= 3 ? (theme === "cyber" ? "text-cyan-400 font-bold" : "text-blue-700 font-bold") : (theme === "cyber" ? "text-slate-600" : "text-stone-400")}>
+                  {round >= 3 ? "OPENED" : "LOCKED"}
                 </span>
               </div>
-              <div className="flex justify-between pb-1.5 mt-1 font-mono text-[9px]">
-                <span>Q4 - Phase 4:</span>
-                <span className={round >= 4 ? "text-emerald-400 font-bold bg-emerald-950/20 px-1.5 py-0.5 rounded border border-emerald-900/20" : "text-amber-500 font-bold bg-amber-950/15 px-1.5 py-0.5 rounded border border-amber-900/20"}>
-                  {round >= 4 ? "UNLOCKED" : "LOCKED"}
+              <div className={`flex justify-between items-center pb-1`}>
+                <span>Phase 4 (Q4):</span>
+                <span className={round >= 4 ? (theme === "cyber" ? "text-cyan-400 font-bold" : "text-blue-700 font-bold") : (theme === "cyber" ? "text-slate-600" : "text-stone-400")}>
+                  {round >= 4 ? "OPENED" : "LOCKED"}
                 </span>
               </div>
             </div>
           </div>
         </aside>
 
-        {/* MAIN CONSOLE PLAY AREA WITH HORIZONTAL TAB MENU */}
-        <div className="lg:col-span-9 space-y-8">
+        {/* MAIN CONSOLE PLAY AREA */}
+        <div className="lg:col-span-9 space-y-8 relative">
           
-          {/* HORIZONTAL DEPT TAB NAVIGATION - Beautiful Curved Pills with Spacing */}
-          <div className="bg-slate-950/60 border border-slate-800/60 p-2 rounded-2xl grid grid-cols-2 sm:grid-cols-5 gap-2 font-mono shadow-xl">
+          {/* HORIZONTAL FILE TABS */}
+          <div className={`flex flex-wrap gap-1 relative z-10 -mb-0.5 ${
+            theme === "cyber" ? "font-mono text-xs" : "font-hand text-base"
+          }`}>
             <button
               onClick={() => setCurrentPage("dashboard")}
-              className={`py-3 px-4 rounded-xl font-bold text-[10px] uppercase tracking-wider transition-all duration-300 flex flex-col sm:flex-row items-center justify-center gap-2 border ${
-                currentPage === "dashboard" 
-                  ? "bg-cyan-500/10 text-cyan-300 border-cyan-500/30 shadow-md shadow-cyan-950/10" 
-                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/20 border-transparent"
+              className={`px-5 py-2.5 rounded-t-lg font-bold text-sm tracking-wider transition-all duration-150 flex items-center gap-1.5 border-2 border-b-0 ${
+                theme === "cyber" 
+                  ? "bg-[#121622] text-cyan-400 border-slate-800 translate-y-[2px]" 
+                  : "bg-white text-[#2e2a22] border-[#2e2a22] translate-y-[2px]"
               }`}
             >
-              <Layers size={14} className={currentPage === "dashboard" ? "text-cyan-400" : "text-slate-500"} />
+              <Layers size={14} className={currentPage === "dashboard" ? (theme === "cyber" ? "text-cyan-400" : "text-blue-600") : "text-stone-500"} />
               <span>Dashboard</span>
             </button>
             <button
               onClick={() => setCurrentPage("rd")}
-              className={`py-3 px-4 rounded-xl font-bold text-[10px] uppercase tracking-wider transition-all duration-300 flex flex-col sm:flex-row items-center justify-center gap-2 border ${
-                currentPage === "rd" 
-                  ? "bg-cyan-500/10 text-cyan-300 border-cyan-500/30 shadow-md shadow-cyan-950/10" 
-                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/20 border-transparent"
+              className={`px-5 py-2.5 rounded-t-lg font-bold text-sm tracking-wider transition-all duration-150 flex items-center gap-1.5 border-2 border-b-0 ${
+                theme === "cyber" 
+                  ? "bg-[#121622] text-cyan-400 border-slate-800 translate-y-[2px]" 
+                  : "bg-white text-[#2e2a22] border-[#2e2a22] translate-y-[2px]"
               }`}
             >
-              <Cpu size={14} className={currentPage === "rd" ? "text-cyan-400" : "text-slate-500"} />
-              <span>Segment R&D</span>
+              <Cpu size={14} className={currentPage === "rd" ? (theme === "cyber" ? "text-cyan-400" : "text-blue-600") : "text-stone-500"} />
+              <span>R&D Dept</span>
             </button>
             <button
               onClick={() => setCurrentPage("operations")}
-              className={`py-3 px-4 rounded-xl font-bold text-[10px] uppercase tracking-wider transition-all duration-300 flex flex-col sm:flex-row items-center justify-center gap-2 border ${
-                currentPage === "operations" 
-                  ? "bg-cyan-500/10 text-cyan-300 border-cyan-500/30 shadow-md shadow-cyan-950/10" 
-                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/20 border-transparent"
+              className={`px-5 py-2.5 rounded-t-lg font-bold text-sm tracking-wider transition-all duration-150 flex items-center gap-1.5 border-2 border-b-0 ${
+                theme === "cyber" 
+                  ? "bg-[#121622] text-cyan-400 border-slate-800 translate-y-[2px]" 
+                  : "bg-white text-[#2e2a22] border-[#2e2a22] translate-y-[2px]"
               }`}
             >
-              <Wrench size={14} className={currentPage === "operations" ? "text-cyan-400" : "text-slate-500"} />
+              <Wrench size={14} className={currentPage === "operations" ? (theme === "cyber" ? "text-cyan-400" : "text-blue-600") : "text-stone-500"} />
               <span>Operations</span>
             </button>
             <button
               onClick={() => setCurrentPage("hr")}
-              className={`py-3 px-4 rounded-xl font-bold text-[10px] uppercase tracking-wider transition-all duration-300 flex flex-col sm:flex-row items-center justify-center gap-2 border ${
-                currentPage === "hr" 
-                  ? "bg-cyan-500/10 text-cyan-300 border-cyan-500/30 shadow-md shadow-cyan-950/10" 
-                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/20 border-transparent"
+              className={`px-5 py-2.5 rounded-t-lg font-bold text-sm tracking-wider transition-all duration-150 flex items-center gap-1.5 border-2 border-b-0 ${
+                theme === "cyber" 
+                  ? "bg-[#121622] text-cyan-400 border-slate-800 translate-y-[2px]" 
+                  : "bg-white text-[#2e2a22] border-[#2e2a22] translate-y-[2px]"
               }`}
             >
-              <Users size={14} className={currentPage === "hr" ? "text-cyan-400" : "text-slate-500"} />
+              <Users size={14} className={currentPage === "hr" ? (theme === "cyber" ? "text-cyan-400" : "text-blue-600") : "text-stone-500"} />
               <span>Personnel</span>
             </button>
             <button
               onClick={() => setCurrentPage("finance")}
-              className={`py-3 px-4 rounded-xl font-bold text-[10px] uppercase tracking-wider transition-all duration-300 flex flex-col sm:flex-row items-center justify-center gap-2 border ${
-                currentPage === "finance" 
-                  ? "bg-cyan-500/10 text-cyan-300 border-cyan-500/30 shadow-md shadow-cyan-950/10" 
-                  : "text-slate-400 hover:text-slate-200 hover:bg-slate-800/20 border-transparent"
+              className={`px-5 py-2.5 rounded-t-lg font-bold text-sm tracking-wider transition-all duration-150 flex items-center gap-1.5 border-2 border-b-0 ${
+                theme === "cyber" 
+                  ? "bg-[#121622] text-cyan-400 border-slate-800 translate-y-[2px]" 
+                  : "bg-white text-[#2e2a22] border-[#2e2a22] translate-y-[2px]"
               }`}
             >
-              <DollarSign size={14} className={currentPage === "finance" ? "text-cyan-400" : "text-slate-500"} />
+              <DollarSign size={14} className={currentPage === "finance" ? (theme === "cyber" ? "text-cyan-400" : "text-blue-600") : "text-stone-500"} />
               <span>Finance</span>
             </button>
           </div>
 
-          {currentPage === "dashboard" && (
-            <DashboardView
-              round={round}
-              macro={activeMacro}
-              latestApex={latestApex}
-              latestByte={latestByte}
-              selectedCpuId={selectedCpuId}
-              setSelectedCpuId={setSelectedCpuId}
-              selectedCpuName={selectedCpuName}
-              companies={currentCompanies}
-              historyApex={historyApex}
-              cpuHistories={cpuHistories}
-              scoreLog={scoreLog}
-            />
-          )}
+          {/* MAIN PAGE CONTAINER */}
+          <div className={`p-8 rounded-b-lg rounded-tr-lg relative overflow-hidden min-h-[500px] transition-all duration-300 ${
+            theme === "cyber"
+              ? "bg-[#121622]/90 border border-slate-800 shadow-2xl backdrop-blur"
+              : "bg-white border-2 border-stone-800 shadow-[4px_4px_0px_0px_rgba(46,42,34,1)]"
+          }`}>
+            
+            {/* Binder Spirals Decoration */}
+            {theme === "sketch" && (
+              <div className="absolute left-0 top-0 bottom-0 w-4 flex flex-col justify-around py-8 pointer-events-none z-10">
+                {[...Array(12)].map((_, i) => (
+                  <div key={i} className="w-6 h-2 bg-gradient-to-r from-stone-300 via-stone-100 to-stone-400 border border-stone-600 rounded-full -ml-3 shadow-sm rotate-[-5deg]" />
+                ))}
+              </div>
+            )}
 
-          {currentPage === "rd" && (
-            <RdView
-              decisions={apexDecisions}
-              setDecisions={setApexDecisions}
-              macro={activeMacro}
-              config={config}
-              company={currentApex}
-              companies={currentCompanies}
-              liveUtilityApexLow={liveUtilityApexLow}
-              liveUtilityApexHigh={liveUtilityApexHigh}
-            />
-          )}
+            <div className={theme === "sketch" ? "pl-6" : "pl-0"}>
+              {currentPage === "dashboard" && (
+                <DashboardView
+                  round={round}
+                  macro={activeMacro}
+                  latestApex={latestApex}
+                  latestByte={latestByte}
+                  selectedCpuId={selectedCpuId}
+                  setSelectedCpuId={setSelectedCpuId}
+                  selectedCpuName={selectedCpuName}
+                  companies={currentCompanies}
+                  historyApex={historyApex}
+                  cpuHistories={cpuHistories}
+                  scoreLog={scoreLog}
+                  theme={theme}
+                />
+              )}
 
-          {currentPage === "operations" && (
-            <OperationsView
-              decisions={apexDecisions}
-              setDecisions={setApexDecisions}
-              macro={activeMacro}
-              config={config}
-              company={currentApex}
-            />
-          )}
+              {currentPage === "rd" && (
+                <RdView
+                  decisions={apexDecisions}
+                  setDecisions={setApexDecisions}
+                  macro={activeMacro}
+                  config={config}
+                  company={currentApex}
+                  companies={currentCompanies}
+                  liveUtilityApexLow={liveUtilityApexLow}
+                  liveUtilityApexHigh={liveUtilityApexHigh}
+                  theme={theme}
+                />
+              )}
 
-          {currentPage === "hr" && (
-            <HrView
-              decisions={apexDecisions}
-              setDecisions={setApexDecisions}
-              macro={activeMacro}
-              config={config}
-              company={currentApex}
-            />
-          )}
+              {currentPage === "operations" && (
+                <OperationsView
+                  decisions={apexDecisions}
+                  setDecisions={setApexDecisions}
+                  macro={activeMacro}
+                  config={config}
+                  company={currentApex}
+                  theme={theme}
+                />
+              )}
 
-          {currentPage === "finance" && (
-            <FinanceView
-              decisions={apexDecisions}
-              setDecisions={setApexDecisions}
-              macro={activeMacro}
-              config={config}
-              latestApex={latestApex}
-              latestByte={latestByte}
-              selectedCpuId={selectedCpuId}
-              setSelectedCpuId={setSelectedCpuId}
-              selectedCpuName={selectedCpuName}
-              companies={currentCompanies}
-            />
-          )}
+              {currentPage === "hr" && (
+                <HrView
+                  decisions={apexDecisions}
+                  setDecisions={setApexDecisions}
+                  macro={activeMacro}
+                  config={config}
+                  company={currentApex}
+                  theme={theme}
+                />
+              )}
+
+              {currentPage === "finance" && (
+                <FinanceView
+                  decisions={apexDecisions}
+                  setDecisions={setApexDecisions}
+                  macro={activeMacro}
+                  config={config}
+                  latestApex={latestApex}
+                  latestByte={latestByte}
+                  selectedCpuId={selectedCpuId}
+                  setSelectedCpuId={setSelectedCpuId}
+                  selectedCpuName={selectedCpuName}
+                  companies={currentCompanies}
+                  theme={theme}
+                />
+              )}
+            </div>
+          </div>
         </div>
       </div>
 
       {/* FOOTER */}
-      <footer className="border-t border-[#2D3748] bg-[#0B0E14] py-8 px-6 text-center text-[10px] font-mono text-[#718096]">
+      <footer className={`border-t mt-16 py-8 px-6 text-center text-xs transition-all duration-300 ${
+        theme === "cyber" 
+          ? "border-slate-800 bg-[#0c0f16] text-slate-500 font-mono" 
+          : "border-[#2e2a22]/30 text-stone-500 font-hand"
+      }`}>
         <div className="max-w-7xl mx-auto space-y-2">
-          <p className="uppercase tracking-wider">Quarterly Tycoon Portfolio Simulation Engine is powered by structured, Object-Oriented Financial Modeling Algorithms.</p>
-          <p>© 2026 Enterprise Sim Labs. All Rights Reserved. Prepared for Google AI Studio.</p>
+          <p className="uppercase tracking-widest font-bold">★ QUARTERLY TYCOON RESEARCH LEDGER GROUP ★</p>
+          <p>{theme === "cyber" ? "© 2026 Enterprise Sim Labs. Synchronized securely via silicon cyber terminal." : "© 2026 Enterprise Sim Labs. Fully drafted and logged on authentic cream parchment paper."}</p>
         </div>
       </footer>
 
