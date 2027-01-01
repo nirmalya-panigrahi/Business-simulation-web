@@ -278,7 +278,7 @@ export const OperationsView: React.FC<OperationsViewProps> = ({
             </div>
 
             <p className={`text-xs leading-relaxed ${theme === "cyber" ? "text-slate-400" : "text-stone-600 font-sans mb-4"}`}>
-              Unlike marketing or standard R&D which decay over time, TQM investments in Green Energy, Six Sigma, and Lean permanent initiatives improve your factory’s operating metrics forever. Every $10,000 invested reduces unit variable costs permanently.
+              TQM spending permanently reduces unit variable costs across future quarters (capped at 40%).
             </p>
 
             <div className="space-y-4">

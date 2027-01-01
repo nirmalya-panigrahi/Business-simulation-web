@@ -89,14 +89,6 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           ? "bg-[#151922] border border-slate-800 shadow-xl" 
           : "bg-[#fcfbf9] border-4 border-double border-stone-800 shadow-sm"
       }`}>
-        <div className={`absolute top-0 right-0 font-bold px-4 py-1.5 uppercase tracking-widest text-[10px] ${
-          theme === "cyber" 
-            ? "bg-cyan-950/80 text-cyan-400 border-b border-l border-slate-800 rounded-bl-xl" 
-            : "bg-blue-50 text-blue-800 border-b-2 border-l-2 border-stone-800 rounded-bl-lg font-marker"
-        }`}>
-          OFFICIAL OBSERVER
-        </div>
-        
         <div className={`grid grid-cols-1 md:grid-cols-12 gap-6 items-center border-b pb-6 mb-6 ${
           theme === "cyber" ? "border-slate-800" : "border-stone-800 border-b-2"
         }`}>
@@ -106,13 +98,6 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             }`}>
               {theme === "cyber" ? "THE CYBERNETIC GAZETTE" : "THE QUARTERLY OBSERVER"}
             </h2>
-            <div className="flex items-center justify-center md:justify-start gap-3 mt-2">
-              <span className={`h-[1px] w-8 ${theme === "cyber" ? "bg-slate-700" : "bg-stone-400"}`}></span>
-              <p className={`text-[11px] uppercase tracking-widest ${theme === "cyber" ? "text-slate-400" : "text-stone-500 font-marker"}`}>
-                Vol. XXVI • No. {round} • Financial & Macroeconomic Intelligence
-              </p>
-              <span className={`h-[1px] w-8 ${theme === "cyber" ? "bg-slate-700" : "bg-stone-400"}`}></span>
-            </div>
           </div>
           <div className="md:col-span-4">
             {/* Generated Tycoon Desk sketch */}
@@ -136,8 +121,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           <div className={`font-bold uppercase tracking-wider flex items-center gap-2 text-xs ${
             theme === "cyber" ? "text-cyan-400" : "text-red-600 font-marker"
           }`}>
-            <span className={`w-2 h-2 rounded-full ${theme === "cyber" ? "bg-cyan-400 animate-pulse" : "bg-red-600 animate-ping"}`} />
-            <Zap size={12} className={theme === "cyber" ? "text-cyan-400" : "text-red-600"} /> CORRESPONDENCE BROADCAST:
+            <Zap size={12} className={theme === "cyber" ? "text-cyan-400" : "text-red-600"} /> Market Event
           </div>
           <h3 className={`font-display text-xl md:text-2xl font-bold leading-tight ${
             theme === "cyber" ? "text-slate-100" : "text-blue-900"
@@ -193,9 +177,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               theme === "cyber" ? "text-slate-200 font-mono" : "text-amber-900 font-marker"
             }`}>
               <span className={`w-2.5 h-2.5 rounded-full inline-block ${
-                latestApex.diagnosticReport.status === "Red" ? "bg-red-600 animate-ping" : latestApex.diagnosticReport.status === "Yellow" ? "bg-amber-600 animate-pulse" : "bg-emerald-600"
+                latestApex.diagnosticReport.status === "Red" ? "bg-red-600" : latestApex.diagnosticReport.status === "Yellow" ? "bg-amber-600" : "bg-emerald-600"
               }`} />
-              Board of Trustees Advisory & Grade Center
+              Diagnostics
             </h3>
             <span className={`text-[10px] uppercase tracking-widest px-2.5 py-1 rounded border ${
               theme === "cyber"
@@ -216,9 +200,9 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                     : alert.type === "error" ? "bg-red-50 border-red-300 text-red-950 border-2" : alert.type === "warning" ? "bg-amber-50 border-amber-300 text-amber-950 border-2" : "bg-emerald-50 border-emerald-300 text-emerald-950 border-2"
                 }`}
               >
-                <div className="mt-0.5 text-base">
-                  {alert.type === "error" ? "🖋️" : alert.type === "warning" ? "✏️" : "🗒️"}
-                </div>
+                <span className={`w-2 h-2 rounded-full mt-1.5 flex-shrink-0 ${
+                  alert.type === "error" ? "bg-red-600" : alert.type === "warning" ? "bg-amber-500" : "bg-emerald-600"
+                }`} />
                 <div>
                   <h4 className={`font-bold uppercase text-[12px] tracking-wide ${theme === "cyber" ? "text-slate-100 font-mono" : "text-stone-800 font-marker"}`}>{alert.title}</h4>
                   <p className={`mt-1 leading-relaxed ${theme === "cyber" ? "text-slate-400 font-mono" : "text-stone-700 font-sans"}`}>{alert.message}</p>
@@ -318,7 +302,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <Award size={16} className={theme === "cyber" ? "text-cyan-400" : "text-stone-700"} /> Simulated Corporation Leaderboard
           </h3>
           <span className={`text-xs ${theme === "cyber" ? "text-slate-400" : "text-stone-500 font-hand"}`}>
-            {theme === "cyber" ? "⚙ compare stats live" : "✏️ Click rows to compare trend charts"}
+            Select a competitor row to compare trends
           </span>
         </div>
 
@@ -404,7 +388,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                       ${(r.netIncome ?? 0).toLocaleString(undefined, { maximumFractionDigits: 0 })}
                     </td>
                     <td className={`py-4 text-right uppercase text-[9px] font-bold ${theme === "cyber" ? "text-slate-500" : "text-stone-500 font-marker"}`}>
-                      {isPlayer ? "★ HUMAN LEADER" : comp.aiStrategy}
+                      {isPlayer ? "Player" : comp.aiStrategy}
                     </td>
                   </tr>
                 );

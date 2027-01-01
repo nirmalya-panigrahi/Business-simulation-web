@@ -74,7 +74,7 @@ export const HrView: React.FC<HrViewProps> = ({
         <div className={`p-6 border rounded-lg space-y-4 shadow-sm relative transition-all duration-300 ${
           decisions.settleStrike 
             ? theme === "cyber" ? "bg-emerald-950/20 border-emerald-900 text-emerald-200" : "bg-emerald-50 border-emerald-800 text-emerald-950 font-hand" 
-            : theme === "cyber" ? "bg-red-950/30 border-red-900 text-red-200 animate-pulse" : "bg-red-50 border-red-800 text-red-950 animate-pulse font-hand"
+            : theme === "cyber" ? "bg-red-950/30 border-red-900 text-red-200" : "bg-red-50 border-red-800 text-red-950 font-hand"
         }`}>
           {theme === "sketch" && (
             <div className="absolute top-0 right-10 w-8 h-4 bg-red-200 masking-tape -translate-y-2 rotate-1" />
@@ -82,13 +82,13 @@ export const HrView: React.FC<HrViewProps> = ({
           <div className="flex items-start gap-4">
             <ShieldAlert size={22} className={`flex-shrink-0 mt-0.5 ${theme === "cyber" ? "text-red-400" : "text-red-700"}`} />
             <div className="space-y-1.5 font-sans">
-              <h4 className={`font-bold text-sm uppercase tracking-wide ${theme === "cyber" ? "text-red-400 font-mono" : "text-red-900 font-marker"}`}>LABOR STRIKE THREAT IS ACTIVE!</h4>
+              <h4 className={`font-bold text-sm uppercase tracking-wide ${theme === "cyber" ? "text-red-400 font-mono" : "text-red-900 font-marker"}`}>Labor Strike Active</h4>
               <p className={`text-xs leading-relaxed ${theme === "cyber" ? "text-red-300/80 font-mono" : "text-stone-700"}`}>
                 {macro.activeEvent.description} 
               </p>
               {!decisions.settleStrike ? (
                 <p className={`text-xs font-bold ${theme === "cyber" ? "text-red-400" : "text-red-700"}`}>
-                  PROCEEDING WITHOUT SETTLING DISPUTE WILL TRIGGER A DEVASTATING 50% PRODUCTIVITY PENALTY AT THE FACTORY THIS ROUND!
+                  Unsettled disputes reduce factory productivity by 50% this round.
                 </p>
               ) : (
                 <p className={`text-xs font-bold ${theme === "cyber" ? "text-emerald-400" : "text-emerald-800"}`}>

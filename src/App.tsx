@@ -518,15 +518,14 @@ export default function App() {
       {/* Toast Overlay Styled appropriately */}
       {toastMessage && (
         theme === "cyber" ? (
-          <div className="fixed top-6 right-6 z-50 bg-[#0f172a] text-cyan-400 border border-cyan-500 py-3 px-5 rounded shadow-[0_0_15px_rgba(6,182,212,0.15)] flex items-center gap-3 animate-pulse font-mono text-xs">
+          <div className="fixed top-6 right-6 z-50 bg-[#0f172a] text-cyan-400 border border-cyan-500 py-3 px-5 rounded flex items-center gap-3 font-mono text-xs">
             <CheckCircle2 size={16} className="text-cyan-400" />
             <span className="font-bold tracking-wider">{toastMessage}</span>
           </div>
         ) : (
-          <div className="fixed top-6 right-6 z-50 bg-[#fffbeb] text-[#854d0e] border-2 border-[#ca8a04] py-4 px-6 rounded-lg shadow-lg flex items-center gap-3 animate-bounce font-hand text-base">
-            <CheckCircle2 size={20} className="text-[#ca8a04]" />
-            <span className="font-bold tracking-wide">{toastMessage}</span>
-            <div className="absolute -top-1 -left-1 w-3 h-3 bg-[#fde047] rotate-45 border-r border-b border-[#ca8a04]/40" />
+          <div className="fixed top-6 right-6 z-50 bg-[#fffbeb] text-[#854d0e] border border-[#ca8a04] py-3 px-5 rounded-lg shadow-sm flex items-center gap-3 font-hand text-base">
+            <CheckCircle2 size={18} className="text-[#ca8a04]" />
+            <span className="font-bold">{toastMessage}</span>
           </div>
         )
       )}
@@ -540,16 +539,10 @@ export default function App() {
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-center gap-5">
           <div className="flex items-center gap-6">
             <div className="flex flex-col">
-              <span className={`text-[10px] uppercase tracking-widest ${theme === "cyber" ? "text-cyan-500/70 font-mono" : "font-marker text-stone-500"}`}>
-                ★ ENTERPRISE SIM LABS DIRECTIVE ★
-              </span>
-              <span className={`font-display font-extrabold tracking-tight relative ${
+              <span className={`font-display font-extrabold tracking-tight ${
                 theme === "cyber" ? "text-cyan-400 text-2xl" : "text-[#2e2a22] text-3xl"
               }`}>
                 THE QUARTERLY TYCOON
-                <span className={`absolute -top-3 -right-6 text-[10px] px-1 py-0.5 rounded rotate-12 font-bold uppercase tracking-widest ${
-                  theme === "cyber" ? "bg-cyan-950/80 text-cyan-400 border border-cyan-500/40" : "font-sketch text-red-600 border border-red-600"
-                }`}>v2.5</span>
               </span>
             </div>
             <div className={`h-10 w-[2px] hidden lg:block ${theme === "cyber" ? "bg-slate-800" : "bg-[#2e2a22]"}`}></div>
@@ -583,7 +576,7 @@ export default function App() {
                 </>
               ) : (
                 <>
-                  <Cpu size={14} className="text-blue-600 animate-pulse" />
+                  <Cpu size={14} className="text-blue-600" />
                   Cyber UI
                 </>
               )}
@@ -665,13 +658,12 @@ export default function App() {
             }`}>
               <span className={`text-[11px] uppercase tracking-widest ${
                 theme === "cyber" ? "text-cyan-400 font-mono" : "font-marker text-[#854d0e]"
-              }`}>★ FISCAL ACTION</span>
-              <span className={theme === "cyber" ? "text-rose-400 text-xs font-bold" : "text-xs font-sketch text-red-600 font-bold"}>URGENT</span>
+              }`}>Next Quarter</span>
             </div>
             <p className={`text-xs leading-relaxed ${
               theme === "cyber" ? "text-slate-400 font-mono" : "text-amber-950 font-hand text-base"
             }`}>
-              Seal your corporate logs and post your quarterly ledger to the Sim Labs ledger board. Let's process the market dynamics.
+              Submit current department decisions to advance the simulation by one quarter.
             </p>
             <button
               id="advance-btn"
@@ -924,17 +916,6 @@ export default function App() {
         </div>
       </div>
 
-      {/* FOOTER */}
-      <footer className={`border-t mt-16 py-8 px-6 text-center text-xs transition-all duration-300 ${
-        theme === "cyber" 
-          ? "border-slate-800 bg-[#0c0f16] text-slate-500 font-mono" 
-          : "border-[#2e2a22]/30 text-stone-500 font-hand"
-      }`}>
-        <div className="max-w-7xl mx-auto space-y-2">
-          <p className="uppercase tracking-widest font-bold">★ QUARTERLY TYCOON RESEARCH LEDGER GROUP ★</p>
-          <p>{theme === "cyber" ? "© 2026 Enterprise Sim Labs. Synchronized securely via silicon cyber terminal." : "© 2026 Enterprise Sim Labs. Fully drafted and logged on authentic cream parchment paper."}</p>
-        </div>
-      </footer>
 
       {/* BALANCING CONFIG DRAWER / MODAL */}
       {showConfigModal && (
@@ -1085,27 +1066,27 @@ export default function App() {
 
             <div className="p-6 overflow-y-auto space-y-4 flex-1 text-slate-300 font-sans leading-relaxed text-[11px]">
               <div>
-                <h4 className="font-mono text-xs uppercase tracking-wider text-cyan-400 font-bold mb-1">1. Product Segmentation & Drift</h4>
+                <h4 className="font-mono text-xs uppercase tracking-wider text-cyan-400 font-bold mb-1">1. Product Segments & Drift</h4>
                 <p>
-                  You manage two segments. The <strong>Low-End (CoreX)</strong> expects lower specs (~15 points) and is highly price sensitive. The <strong>High-End (PrimeX)</strong> wants extreme quality (~30 points) and tolerates high prices. Both expectations drift upward each round. Spend on R&D to match these expectations!
+                  <strong>CoreX (Low-End)</strong> targets lower specs (~15 points) with higher price sensitivity. <strong>PrimeX (High-End)</strong> targets higher quality (~30 points) with higher price tolerance. Ideal quality shifts upward each round; R&D spend keeps products aligned.
                 </p>
               </div>
               <div>
-                <h4 className="font-mono text-xs uppercase tracking-wider text-cyan-400 font-bold mb-1">2. Workforce and Strike Risks</h4>
+                <h4 className="font-mono text-xs uppercase tracking-wider text-cyan-400 font-bold mb-1">2. Workforce & Strikes</h4>
                 <p>
-                  Your employees determine your production capability. Paying below inflation-adjusted benchmarks ($4,000 * inflation) or overworking them with heavy overtime reduces morale. If morale falls below 60%, a labor strike might be triggered, collapsing productivity by 50% unless settled for a $50,000 fee.
+                  Wages below the inflation-adjusted benchmark ($4,000 × inflation) or excessive overtime reduce morale. Below 60% morale, a strike can cut productivity by 50% unless settled for $50,000.
                 </p>
               </div>
               <div>
-                <h4 className="font-mono text-xs uppercase tracking-wider text-cyan-400 font-bold mb-1">3. Lean & Six Sigma (TQM)</h4>
+                <h4 className="font-mono text-xs uppercase tracking-wider text-cyan-400 font-bold mb-1">3. Lean & TQM</h4>
                 <p>
-                  Capital invested in Lean Initiatives permanently reduces your variable cost of production across both segments forever (capped at 40% maximum savings). This is your key driver for high profit margins in late-game rounds.
+                  TQM investment permanently lowers unit variable cost across both segments, capped at 40% total savings.
                 </p>
               </div>
               <div>
-                <h4 className="font-mono text-xs uppercase tracking-wider text-cyan-400 font-bold mb-1">4. Restructuring & The Big Squeeze</h4>
+                <h4 className="font-mono text-xs uppercase tracking-wider text-cyan-400 font-bold mb-1">4. Capital & Liquidity</h4>
                 <p>
-                  Perform share buybacks to increase EPS and share valuation, or issue new common stock to raise quick liquid capital. Ensure you keep cash balances above $0! Falling below zero triggers an emergency "Big Squeeze" high-interest loan and a hefty 25% stock price devaluation penalty.
+                  Buybacks raise EPS and share price; issuing shares raises cash. Negative cash triggers a high-interest emergency loan and a 25% stock price penalty.
                 </p>
               </div>
             </div>

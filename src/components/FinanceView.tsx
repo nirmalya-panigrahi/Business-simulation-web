@@ -99,21 +99,21 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
             theme === "cyber" ? "bg-[#0b0e14] border-slate-800" : "bg-[#faf8f5] border-stone-300 shadow-inner"
           }`}>
             {reportUnlocked ? (
-              <Unlock className="text-emerald-500 flex-shrink-0 animate-bounce" size={22} />
+              <Unlock className="text-emerald-500 flex-shrink-0" size={22} />
             ) : (
-              <Lock className="text-amber-500 flex-shrink-0 animate-pulse" size={22} />
+              <Lock className="text-amber-500 flex-shrink-0" size={22} />
             )}
           </div>
           <div>
             <h4 className={`text-sm font-bold uppercase tracking-wider flex items-center gap-2 ${
               theme === "cyber" ? "" : "font-marker"
             }`}>
-              Competitive Intelligence Status: <span className={reportUnlocked ? (theme === "cyber" ? "text-emerald-400" : "text-emerald-800") : (theme === "cyber" ? "text-amber-400" : "text-amber-800")}>{reportUnlocked ? "UNLOCKED" : "FOG OF WAR ACTIVE"}</span>
+              Market Research: <span className={reportUnlocked ? (theme === "cyber" ? "text-emerald-400" : "text-emerald-800") : (theme === "cyber" ? "text-amber-400" : "text-amber-800")}>{reportUnlocked ? "Unlocked" : "Locked"}</span>
             </h4>
             <p className={`text-xs mt-1 leading-relaxed ${theme === "cyber" ? "text-slate-400" : "text-stone-600 font-sans"}`}>
               {reportUnlocked 
-                ? "Full industry report acquired! Rival private spend, capacities, and customer utilities are fully visible in the comparison tables."
-                : "Competitor marketing, R&D, operations capacity and ESG metrics are classified as private. Allocate >= $15,000 to lift the Fog of War."}
+                ? "Competitor spend, capacity, and utility metrics are visible in comparison tables."
+                : "Competitor metrics are hidden. Allocate at least $15,000 to unlock the report."}
             </p>
           </div>
         </div>
@@ -361,7 +361,7 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
 
         {/* EMERGENCY LOAN SQUEEZE WARNINGS */}
         {latestApex.emergencyLoanTaken > 0 && (
-          <div className={`border p-5 rounded-lg flex items-start gap-4 animate-pulse shadow-sm relative transition-colors ${
+          <div className={`border p-5 rounded-lg flex items-start gap-4 shadow-sm relative transition-colors ${
             theme === "cyber" ? "bg-red-950/30 border-red-950 text-red-200" : "bg-red-50 border-2 border-red-800 text-red-950 font-hand leading-relaxed"
           }`}>
             {theme === "sketch" && (
@@ -369,9 +369,9 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
             )}
             <Zap size={20} className={`flex-shrink-0 mt-0.5 ${theme === "cyber" ? "text-red-400" : "text-red-700"}`} />
             <div className="font-sans">
-              <h4 className={`font-bold text-sm uppercase tracking-wide ${theme === "cyber" ? "text-red-400 font-mono" : "text-red-900 font-marker"}`}>THE "BIG SQUEEZE" CRITICAL OVERDRAFT ACTIVE!</h4>
+              <h4 className={`font-bold text-sm uppercase tracking-wide ${theme === "cyber" ? "text-red-400 font-mono" : "text-red-900 font-marker"}`}>Emergency Loan Active</h4>
               <p className={`text-xs mt-1 leading-relaxed ${theme === "cyber" ? "text-red-300/80 font-mono" : "text-stone-700"}`}>
-                Your cash reserves fell below zero in previous quarters. The engine executed an emergency capital line of credit of <span className={theme === "cyber" ? "text-red-400 font-bold" : "text-red-700 font-bold font-mono"}>${Math.round(latestApex.emergencyLoanTaken).toLocaleString()}</span>. This has triggered a <span className={theme === "cyber" ? "text-red-400 font-bold" : "text-red-700 font-bold font-mono"}>10% premium interest rate penalty</span> and a <span className={theme === "cyber" ? "text-red-400 font-bold" : "text-red-700 font-bold font-mono"}>25% stock price devaluation</span> penalty!
+                Cash fell below zero, triggering an emergency loan of <span className={theme === "cyber" ? "text-red-400 font-bold" : "text-red-700 font-bold font-mono"}>${Math.round(latestApex.emergencyLoanTaken).toLocaleString()}</span> at a <span className={theme === "cyber" ? "text-red-400 font-bold" : "text-red-700 font-bold font-mono"}>10% interest premium</span> with a <span className={theme === "cyber" ? "text-red-400 font-bold" : "text-red-700 font-bold font-mono"}>25% stock price penalty</span>.
               </p>
             </div>
           </div>

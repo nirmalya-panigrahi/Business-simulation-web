@@ -338,7 +338,7 @@ export const RdView: React.FC<RdViewProps> = ({
               <h4 className={`text-md font-bold uppercase tracking-wider flex items-center gap-2 ${
                 theme === "cyber" ? "text-slate-100" : "text-stone-800 font-display"
               }`}>
-                <span className="w-3 h-3 rounded-full bg-emerald-600 border border-stone-800 animate-pulse"></span> CoreX (Low-End Portfolio)
+                <span className="w-3 h-3 rounded-full bg-emerald-600 border border-stone-800"></span> CoreX (Low-End)
               </h4>
               <p className={`text-[11px] mt-0.5 ${theme === "cyber" ? "text-slate-500" : "text-stone-500 font-sans"}`}>Higher volume, price-sensitive client accounts</p>
             </div>
@@ -559,7 +559,7 @@ export const RdView: React.FC<RdViewProps> = ({
               <h4 className={`text-md font-bold uppercase tracking-wider flex items-center gap-2 ${
                 theme === "cyber" ? "text-slate-100" : "text-stone-800 font-display"
               }`}>
-                <span className="w-3 h-3 rounded-full bg-indigo-600 border border-stone-800 animate-pulse"></span> PrimeX (High-End Portfolio)
+                <span className="w-3 h-3 rounded-full bg-indigo-600 border border-stone-800"></span> PrimeX (High-End)
               </h4>
               <p className={`text-[11px] mt-0.5 ${theme === "cyber" ? "text-slate-500" : "text-stone-500 font-sans"}`}>High performance-selective, price-tolerant customer accounts</p>
             </div>
