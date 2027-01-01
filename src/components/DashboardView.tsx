@@ -14,6 +14,7 @@ import {
   GameConfig, 
   Company 
 } from "../gameEngine";
+import sketchTycoonDesk from "../assets/images/sketch_tycoon_desk_1783260655224.jpg";
 
 interface DashboardViewProps {
   round: number;
@@ -119,7 +120,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               theme === "cyber" ? "bg-[#0b0e14] border-slate-800" : "bg-white border-2 border-stone-800"
             }`}>
               <img 
-                src="/src/assets/images/sketch_tycoon_desk_1783260655224.jpg" 
+                src={sketchTycoonDesk} 
                 alt="Tycoon desk sketch" 
                 className={`w-full h-20 object-cover filter contrast-125 ${theme === "cyber" ? "grayscale hue-rotate-180 brightness-75" : "grayscale sepia"}`}
                 referrerPolicy="no-referrer"
