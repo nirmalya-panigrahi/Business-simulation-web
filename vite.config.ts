@@ -5,15 +5,9 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(({command}) => {
   const repoName = process.env.GITHUB_REPOSITORY?.split('/')[1];
-  const base =
-    command === 'build'
-      ? repoName
-        ? `/${repoName}/`
-        : '/quarterly-tycoon/'
-      : '/';
 
   return {
-    base,
+    base: '/Business-simulation-web',
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
